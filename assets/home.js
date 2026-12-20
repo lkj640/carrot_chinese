@@ -35,7 +35,7 @@
           <span class="t">${esc(e.title)}</span><br><span class="d">${esc(e.es || "")}</span></span></a>`).join("")}</div>` : ""}
       ${next.noPage ? "" : `<div class="btns">
         <a class="btn primary" href="${link(next)}#listen">🎧 예습하기</a>
-        <a class="btn ghost" href="${link(next)}#book">📘 교재 보기</a>
+        <a class="btn" href="${link(next)}#book">📘 교재 보기</a>
       </div>`}
     </section>`;
   } else {
@@ -51,16 +51,16 @@
 
   html += "<!--plan-->";
 
-  const item = (m, chip) => `<a class="mitem" href="${m.noPage ? "#app" : link(m)}">
+  const item = (m, chip) => `<a class="item" href="${m.noPage ? "#app" : link(m)}">
       <div class="em">${esc(m.emoji || "📗")}</div>
       <div><div class="d">${fmtDate(m.date)} · ${esc(lab(m))} ${chip}</div>
       <div class="t">${esc(m.title)}</div><div class="d">${esc(m.es || "")}${m.extras && m.extras.length ? ` · 📎 추가 자료 ${m.extras.length}개` : ""}</div></div>
       <div class="go">›</div></a>`;
   const upcoming = list.filter(m => isUpcoming(m.date, today) && m !== next);
   const past = list.filter(m => !isUpcoming(m.date, today)).reverse();
-  if (upcoming.length) html += `<h3 class="sec">예정된 모임</h3><div class="mlist">${upcoming.map(m => item(m, '<span class="chip">예정</span>')).join("")}</div>`;
-  if (next) html += `<h3 class="sec">${past.length ? "모든 모임 자료" : "모임 자료"}</h3><div class="mlist">${item(next, `<span class="chip red">${next.date === today ? "오늘" : "다음"}</span>`)}${past.map(m => item(m, '<span class="chip gray">지난 모임</span>')).join("")}</div>`;
-  else html += `<h3 class="sec">지난 모임 자료</h3><div class="mlist">${past.map(m => item(m, '<span class="chip gray">지난 모임</span>')).join("")}</div>`;
+  if (upcoming.length) html += `<h3 class="sec">예정된 모임</h3><div class="list">${upcoming.map(m => item(m, '<span class="chip">예정</span>')).join("")}</div>`;
+  if (next) html += `<h3 class="sec">${past.length ? "모든 모임 자료" : "모임 자료"}</h3><div class="list">${item(next, `<span class="chip red">${next.date === today ? "오늘" : "다음"}</span>`)}${past.map(m => item(m, '<span class="chip gray">지난 모임</span>')).join("")}</div>`;
+  else html += `<h3 class="sec">지난 모임 자료</h3><div class="list">${past.map(m => item(m, '<span class="chip gray">지난 모임</span>')).join("")}</div>`;
 
   // ---------- 학습 순서 (공지 카드 바로 아래) ----------
   let planHtml = "";
@@ -88,7 +88,7 @@
               <span class="st">${st2 === "done" ? "✓" : st2 === "cur" ? "이번 주" : ""}</span></a>`;
           }).join("")}</details>`;
       }).join("")}
-      <a class="btn ghost plist" href="${esc(plan.playlist)}" target="_blank" rel="noopener">${esc(plan.playlistLabel || "▶ 유튜브 플레이리스트 전체 보기")}</a>
+      <a class="btn plist" href="${esc(plan.playlist)}" target="_blank" rel="noopener">${esc(plan.playlistLabel || "▶ 유튜브 플레이리스트 전체 보기")}</a>
     </section>`;
   }
 

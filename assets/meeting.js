@@ -1,36 +1,76 @@
+// 모임 페이지 — 충호의 어학 열공 사이트 강의 페이지(lesson.html)와 같은 구성:
+// 듣기 · 정리 · 단어장 · 퀴즈 (+ 이 스터디의 교재 PDF)
 (async () => {
   const { lab, esc, ruby, fmtDate, store, load } = CS;
   const $ = id => document.getElementById(id);
   const fmt = t => { t = Math.max(0, t | 0); return (t / 60 | 0) + ":" + String(t % 60).padStart(2, "0"); };
+  // 한자 위에 글자마다 병음(ruby). 글자 수와 음절 수가 안 맞으면 병음을 위에 한 줄로.
+  const ZH = (zh, py) => { const r = py && ruby(zh, py); return r || esc(zh); };
+  const PYL = (zh, py) => py && !ruby(zh, py) ? `<div class="py">${esc(py)}</div>` : "";
+  const sayBtn = text => `<button class="say" data-say="${esc(text)}" aria-label="발음 듣기">🔊</button>`;
+  function say(text) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(v => v.lang.replace("_", "-").startsWith("zh"));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); say(b.dataset.say); } });
 
-  // ---------- 모임 정보 ----------
+  // ---------- 모임 불러오기 ----------
   const site = await load().catch(() => null);
-  const date = new URLSearchParams(location.search).get("d");
   const qs = new URLSearchParams(location.search);
+  const date = qs.get("d");
   const mm = site && site.meetings.find(x => x.date === date);
   // 추가 자료: meeting.html?d=날짜&x=자료id → meetings/<날짜>/<자료id>/data.json
   const ex = mm && qs.get("x") ? (mm.extras || []).find(e => e.id === qs.get("x")) : null;
   const m = ex ? { date: mm.date, ep: mm.ep, ...ex } : mm;
-  if (!m || (qs.get("x") && !ex)) { $("hero").innerHTML = '<h1>모임을 찾을 수 없어요</h1><p><a href="./">홈으로 돌아가기</a></p>'; document.querySelectorAll(".pane,.bar,.tabs").forEach(e => e.remove()); return; }
-  const base = `meetings/${m.date}/` + (ex ? ex.id + "/" : "");
+  const base = m ? `meetings/${m.date}/` + (ex ? ex.id + "/" : "") : "";
+  const L = m && !(qs.get("x") && !ex) ? await fetch(base + "data.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null) : null;
+  if (!L) {
+    $("hero").innerHTML = '<h1>모임 자료를 찾을 수 없어요</h1><p><a href="./">홈으로 돌아가기</a></p>';
+    document.querySelectorAll(".pane,.bar,.tabs").forEach(e => e.remove());
+    return;
+  }
   const channel = m.channel || site.site.channel || "YouTube";
-  document.title = `${fmtDate(m.date)} · ${m.title} · ${site.site.title}`;
-  $("ttl").textContent = `${fmtDate(m.date)} · ` + (ex ? `자료 ${mm.extras.indexOf(ex) + 2}` : lab(m));
+  $("goBack").onclick = () => {
+    let same = false;
+    try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
+    if (same && history.length > 1) history.back(); else location.href = "./";
+  };
+  const who = Object.assign({ A: "A", B: "B", N: "📢", V: "단어" }, L.speakers);
+  document.title = `${m.title} · ${fmtDate(m.date)} · ${site.site.title}`;
+  $("ttl").textContent = `${fmtDate(m.date)} · ` + (ex ? `자료 ${mm.extras.indexOf(ex) + 2}` : lab(m)) + ` · ${channel}`;
   // 같은 모임의 자료(본 자료 + 추가 자료) 사이를 오가는 버튼
   const mats = mm.extras && mm.extras.length ? [{ href: `meeting.html?d=${mm.date}`, on: !ex, label: `${mm.emoji || ""} 자료 1 · ${lab(mm)}` },
     ...mm.extras.map((e, i) => ({ href: `meeting.html?d=${mm.date}&x=${encodeURIComponent(e.id)}`, on: ex === e, label: `${e.emoji || "📎"} 자료 ${i + 2}${e.short ? " · " + e.short : ""}` }))] : [];
-  $("hero").innerHTML = `<span class="chip yel">${esc(channel)}${ex ? "" : " · " + esc(lab(m))} · ${esc(m.level || "HSK 1")}${m.duration ? " · " + esc(m.duration) : ""}</span>
+  // 출연: 모든 구간에서 A·B 이름이 같을 때만 보여 줘요 (구간마다 인물이 바뀌는 자료는 생략)
+  const names = k => new Set(L.sections.map(s => (s.who && s.who[k]) || who[k]));
+  const cast = ["A", "B"].filter(k => L.sections.some(s => s.lines.some(l => l.s === k)))
+    .map(k => [k, [...names(k)]]).filter(([k, v]) => v.length === 1 && v[0] !== k).map(([k, v]) => [k, v[0]]);
+  $("hero").innerHTML = `<div class="chips"><span class="chip yel">${esc(channel)}</span>${ex ? "" : `<span class="chip">${esc(lab(m))}</span>`}<span class="chip">${esc(m.level || "HSK 1")}</span>${m.duration ? `<span class="chip">⏱ ${esc(m.duration)}</span>` : ""}</div>
     <h1>${esc(m.emoji || "")} ${esc(m.title)}</h1><div class="es" lang="zh-CN">${esc(m.es || "")}</div>
+    ${L.summary ? `<p>${esc(L.summary)}</p>` : ""}
+    ${cast.length ? `<div class="cast">출연: ${cast.map(([k, v], i) => `<b class="sp${i}">${esc(v)}</b>`).join(" · ")}</div>` : ""}
+    ${m.youtube ? `<p><a href="https://www.youtube.com/watch?v=${esc(m.youtube)}" target="_blank" rel="noopener">▶ 유튜브에서 원본 보기</a></p>` : ""}
     ${mats.length ? `<nav class="mats">${mats.map(x => `<a href="${x.href}"${x.on ? ' aria-current="page"' : ""}>${esc(x.label)}</a>`).join("")}</nav>` : ""}`;
-  // 교재가 없는 자료는 교재 탭을 숨겨요.
-  if (!m.pdf && !m.workbookHtml && !m.pages) document.querySelector('.tabs [data-tab="book"]').remove();
 
   // ---------- 탭 ----------
   const tabs = [...document.querySelectorAll(".tabs button")];
+  const hasGram = (L.grammar || []).length > 0 || (L.phrases || []).length > 0;
+  const hasQuiz = (L.quiz || []).length > 0, hasBook = !!(m.pdf || m.workbookHtml || m.pages);
+  tabs.forEach(b => {
+    if (b.dataset.tab === "grammar") b.hidden = !hasGram;
+    if (b.dataset.tab === "quiz") b.hidden = !hasQuiz;
+    if (b.dataset.tab === "book") b.hidden = !hasBook;
+  });
+  const TABS = tabs.filter(b => !b.hidden).map(b => b.dataset.tab);
   function showTab(name) {
-    if (!tabs.some(b => b.dataset.tab === name)) name = "listen";
+    if (!TABS.includes(name)) name = "listen";
     tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
     document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + name));
+    $("bar").style.display = name === "listen" ? "" : "none";
     if (name === "book") loadBook();
     window.scrollTo(0, 0);
   }
@@ -38,21 +78,15 @@
   window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
   // ---------- 대본 ----------
-  const data = await fetch(base + "data.json").then(r => r.json());
-  // 병음이 글자마다 맞으면 한자 위에, 아니면 예전처럼 한자 아래 한 줄로 보여 줘요.
-  const zhpy = (zh, py, cls) => {
-    const r = py && ruby(zh, py);
-    return r ? `<div class="${cls} rb" lang="zh-CN" data-zh="${esc(zh)}">${r}</div>`
-      : `<div class="${cls}" lang="zh-CN" data-zh="${esc(zh)}">${esc(zh)}</div>${py ? `<div class="py">${esc(py)}</div>` : ""}`;
-  };
-  const who = Object.assign({ A: "A", B: "B", N: "📢", V: "단어" }, data.speakers);
   let html = "", opts = '<option value="">📍 구간으로 이동…</option>', n = 0;
-  data.sections.forEach((s, si) => {
-    html += `<h2 class="secT" id="sec${si}">${esc(s.title)}</h2>`;
-    opts += `<option value="${si}">${esc(s.title)}</option>`;
+  const SP = { A: "sp0", B: "sp1", V: "sp2", N: "nar" };
+  L.sections.forEach((s, si) => {
+    const t0 = s.lines[0] ? s.lines[0].t : 0;
+    html += `<h2 class="secT" id="sec${si}">${esc(s.title)} <span class="hint">${fmt(t0)}</span></h2>`;
+    opts += `<option value="${si}">${fmt(t0)} · ${esc(s.title)}</option>`;
     for (const l of s.lines) {
-      html += `<div class="line ${l.s}" data-i="${n++}" data-t="${l.t}"><div class="who">${esc((s.who && s.who[l.s]) || who[l.s] || l.s)}<span class="ts">${fmt(l.t)}</span></div>
-        <div class="txt">${zhpy(l.es, l.py, "es")}<div class="ko">${esc(l.ko)}</div></div></div>`;
+      html += `<div class="line ${SP[l.s] || "sp2"}" data-i="${n++}" data-t="${l.t}"><div class="who">${esc((s.who && s.who[l.s]) || who[l.s] || l.s)}<span class="ts">${fmt(l.t)}</span></div>
+        <div class="txt">${PYL(l.es, l.py)}<div class="es" lang="zh-CN">${ZH(l.es, l.py)}</div><div class="ko">${esc(l.ko)}</div></div></div>`;
     }
   });
   $("lines").innerHTML = html;
@@ -61,142 +95,274 @@
   const lines = [...document.querySelectorAll(".line")];
   const T = lines.map(l => +l.dataset.t);
 
-  // ---------- 재생 엔진 (유튜브 / MP3) ----------
-  const au = $("au");
-  let yt = null, ytReady = false, ytState = -1, ytPromise = null;
-  const hasMp3 = !!m.audio, hasYt = !!m.youtube;
-  let mode = store.get("cs_src", "yt");
-  if (mode === "yt" && !hasYt) mode = "mp3";
-  if (mode === "mp3" && !hasMp3) mode = "yt";
-
-  const E = {
-    time: () => mode === "yt" ? (ytReady ? yt.getCurrentTime() || 0 : 0) : au.currentTime,
-    dur: () => mode === "yt" ? (ytReady ? yt.getDuration() || 0 : 0) : (au.duration || 0),
-    paused: () => mode === "yt" ? !(ytState === 1 || ytState === 3) : au.paused,
-    async play() {
-      if (mode === "yt") { await ensureYT(); yt.playVideo(); watchIOS(); }
-      else { try { await au.play(); } catch {} }
-    },
-    pause() { if (mode === "yt") { ytReady && yt.pauseVideo(); } else au.pause(); },
-    async seek(t) {
-      if (mode === "yt") { await ensureYT(); yt.seekTo(t, true); return; }
-      if (au.readyState < 1) await new Promise(r => au.addEventListener("loadedmetadata", r, { once: true }));
-      au.currentTime = t;
-    },
-    rate(r) { if (mode === "yt") { ytReady && yt.setPlaybackRate(r); } else au.playbackRate = r; },
+  // 보기 옵션 (기기에 저장)
+  const bindOpt = (id, key, def, apply) => {
+    const el = $(id); el.checked = store.get(key, def); apply(el.checked);
+    el.onchange = () => { store.set(key, el.checked); apply(el.checked); };
   };
+  if (lines.some(l => l.querySelector(".py, rt"))) {
+    $("optPyWrap").hidden = false;
+    bindOpt("optPy", "cs_py", true, v => document.body.classList.toggle("no-py", !v));
+  }
+  bindOpt("optKo", "cs_ko", true, v => document.body.classList.toggle("no-ko", !v));
+  bindOpt("optHide", "cs_hide", false, v => document.body.classList.toggle("hide-es", v));
+  bindOpt("optScroll", "cs_scroll", true, () => {});
 
-  function ensureYT() {
-    if (ytPromise) return ytPromise;
-    ytPromise = new Promise(res => {
+  // 글자 크기 (보통 · 크게 · 아주 크게) — 대본·정리·단어장·퀴즈 모두에 적용
+  const setZoom = z => {
+    document.documentElement.style.setProperty("--z", z);
+    $("fseg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.z === z));
+  };
+  setZoom(store.get("cs_zoom", 1));
+  $("fseg").onclick = e => { const b = e.target.closest("[data-z]"); if (b) { store.set("cs_zoom", +b.dataset.z); setZoom(+b.dataset.z); } };
+
+  // ---------- 플레이어: 유튜브 영상 또는 MP3(meetings.json의 "audio") ----------
+  const paintPlay = () => { $("play").textContent = P.playing() ? "❚❚" : "▶"; };
+  const ytBox = document.querySelector(".ytbox");
+  const audioBox = document.createElement("div");
+  audioBox.className = "audiobox";
+  ytBox.after(audioBox);
+  const players = {};
+  const getPlayer = k => players[k] || (players[k] = k === "yt" ? youtubePlayer() : audioPlayer());
+  let mode = !m.youtube ? "audio" : !m.audio ? "yt" : store.get("cs_src", "yt") === "audio" ? "audio" : "yt";
+  const showSrc = () => {
+    ytBox.hidden = mode !== "yt";
+    audioBox.hidden = mode !== "audio";
+    document.querySelectorAll(".srcsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === mode));
+  };
+  let P = getPlayer(mode);
+  if (m.youtube && m.audio) {
+    const sw = document.createElement("div");
+    sw.className = "srcsw";
+    sw.setAttribute("role", "group");
+    sw.setAttribute("aria-label", "재생 방식");
+    sw.innerHTML = '<button type="button" data-src="audio">🎧 MP3 (광고 없음)</button><button type="button" data-src="yt">🎬 유튜브 영상</button>';
+    ytBox.before(sw);
+    sw.onclick = async e => {
+      const b = e.target.closest("[data-src]");
+      if (!b || b.dataset.src === mode) return;
+      const was = P.playing(), t = P.now();
+      if (P.ready()) P.pause();
+      mode = b.dataset.src; store.set("cs_src", mode);
+      P = getPlayer(mode); showSrc(); paintPlay();
+      await P.readyP;
+      P.rate(+$("rate").value);
+      if (t) P.seek(t);
+      if (was) P.play();
+      paintPlay();
+    };
+  }
+  showSrc();
+  function youtubePlayer() {
+    let yt = null, ready = false, state = -1;
+    const readyP = new Promise(res => {
       window.onYouTubeIframeAPIReady = () => {
         yt = new YT.Player("yt", {
           videoId: m.youtube, host: "https://www.youtube-nocookie.com",
           playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
           events: {
-            onReady: () => { ytReady = true; E.rate(+$("rate").value); res(); },
-            onStateChange: e => { ytState = e.data; updPlayBtn(); },
+            onReady: () => { ready = true; yt.setPlaybackRate(+$("rate").value); res(); },
+            onStateChange: e => { state = e.data; paintPlay(); },
           },
         });
       };
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(s);
     });
-    return ytPromise;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+    return {
+      readyP, ready: () => ready,
+      playing: () => state === 1 || state === 3,
+      now: () => (ready ? yt.getCurrentTime() || 0 : 0),
+      dur: () => (ready ? yt.getDuration() : 1e9),
+      seek: t => yt.seekTo(Math.max(0, t), true),
+      play: () => yt.playVideo(), pause: () => yt.pauseVideo(),
+      rate: r => ready && yt.setPlaybackRate(r),
+    };
   }
-  // 아이폰 등에서는 처음 한 번은 영상 화면을 직접 눌러야 재생되는 경우가 있어요.
-  function watchIOS() {
-    setTimeout(() => {
-      if (mode === "yt" && ytState !== 1 && ytState !== 3) {
-        $("srcHint").innerHTML = "⚠ 재생이 시작되지 않으면 <b>위 영상 화면의 ▶를 한 번 직접 눌러</b> 주세요. 그다음부터는 문장을 누르면 바로 재생돼요.";
-        $("ytbox").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }, 1500);
+  function audioPlayer() {
+    audioBox.innerHTML = `<audio id="au" controls preload="metadata" src="${esc(base + m.audio)}"></audio>`;
+    const au = $("au");
+    ["play", "pause", "ended"].forEach(ev => au.addEventListener(ev, paintPlay));
+    const readyP = new Promise(res => au.readyState >= 1 ? res() : au.addEventListener("loadedmetadata", res, { once: true }));
+    readyP.then(() => { au.playbackRate = +$("rate").value; });
+    return {
+      readyP, ready: () => au.readyState >= 1,
+      playing: () => !au.paused,
+      now: () => au.currentTime,
+      dur: () => au.duration || 1e9,
+      seek: t => { au.currentTime = Math.max(0, t); },
+      play: () => au.play().catch(() => {}), pause: () => au.pause(),
+      rate: r => { au.playbackRate = r; },
+    };
   }
-
-  function setMode(next, keepTime) {
-    const t = keepTime ? E.time() : 0, wasPlaying = !E.paused();
-    E.pause();
-    mode = next; store.set("cs_src", mode);
-    document.querySelectorAll("#srcSel button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === mode));
-    $("ytbox").style.display = mode === "yt" ? "" : "none";
-    $("srcHint").innerHTML = mode === "yt"
-      ? `유튜브 공식 영상(<a href="https://www.youtube.com/watch?v=${esc(m.youtube)}" target="_blank" rel="noopener">${esc(channel)}</a>)으로 재생해요. 화면을 끄면 멈출 수 있어요.`
-      : "MP3로 재생해요. 화면을 꺼도 계속 들을 수 있어요.";
-    if (mode === "mp3" && !au.src) au.src = base + m.audio;
-    if (mode === "yt") ensureYT();
-    if (t > 0) E.seek(t).then(() => wasPlaying && E.play());
-    updPlayBtn();
-  }
-  document.querySelectorAll("#srcSel button").forEach(b => {
-    if ((b.dataset.src === "yt" && !hasYt) || (b.dataset.src === "mp3" && !hasMp3)) b.disabled = true;
-    b.onclick = () => b.dataset.src !== mode && setMode(b.dataset.src, true);
-  });
-  if (!(hasYt && hasMp3)) $("srcSel").style.display = "none";
+  const playing = () => P.playing();
+  async function seekPlay(t) { await P.readyP; P.seek(t); P.play(); }
 
   // ---------- 화면 동기화 ----------
-  let cur = -1, loopIdx = -1, seeking = false;
-  const idxAt = t => { let lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { const k = (lo + hi) >> 1; if (T[k] <= t + 0.05) { r = k; lo = k + 1; } else hi = k - 1; } return r; };
-  const lineEnd = i => i + 1 < T.length ? T[i + 1] : (E.dur() || 1e9);
+  let cur = -1, loopIdx = -1;
+  const idxAt = t => { let lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { const k = (lo + hi) >> 1; if (T[k] <= t + 0.15) { r = k; lo = k + 1; } else hi = k - 1; } return r; };
   function setActive(i) {
     if (i === cur) return;
     if (cur >= 0) lines[cur].classList.remove("active");
     cur = i;
     if (i < 0) return;
-    const l = lines[i]; l.classList.add("active");
-    $("now").textContent = l.querySelector(".who").firstChild.textContent + ": " + l.querySelector(".es").dataset.zh;
-    if ($("optScroll").checked && !E.paused() && $("pane-listen").classList.contains("on")) {
-      const r = l.getBoundingClientRect(), barH = document.querySelector(".bar").offsetHeight;
-      if (r.top < 120 || r.bottom > innerHeight - barH - 20) l.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    const l = lines[i];
+    l.classList.add("active");
+    if ($("optScroll").checked && playing()) l.scrollIntoView({ behavior: "smooth", block: "center" });
   }
-  function updPlayBtn() {
-    const p = E.paused();
-    $("btnPlay").textContent = p ? "▶" : "❚❚";
-    $("btnPlay").setAttribute("aria-label", p ? "재생" : "일시정지");
-  }
+  let dragging = false;
   setInterval(() => {
-    const t = E.time(), d = E.dur();
-    if (d && +$("seek").max !== d) { $("seek").max = d; $("dur").textContent = fmt(d); }
-    if ($("optLoop").checked && loopIdx >= 0 && !E.paused() && t >= lineEnd(loopIdx) - 0.05) { E.seek(T[loopIdx]); return; }
-    if (!seeking) $("seek").value = t;
-    $("cur").textContent = fmt(t);
+    if (!P.ready()) return;
+    const t = P.now();
+    if ($("optLoop").checked && loopIdx >= 0 && playing()) {
+      const end = loopIdx + 1 < T.length ? T[loopIdx + 1] : P.dur();
+      if (t >= end - 0.1 || t < T[loopIdx] - 1) { P.seek(T[loopIdx]); return; }
+    }
     setActive(idxAt(t));
+    const d = P.dur();
+    if (d && d < 1e8) {
+      $("curT").textContent = fmt(t); $("durT").textContent = fmt(d);
+      if (!dragging) $("seek").value = Math.round(t / d * 1000);
+    }
   }, 200);
-  ["play", "pause", "ended"].forEach(ev => au.addEventListener(ev, updPlayBtn));
-  au.addEventListener("error", () => { if (mode === "mp3") $("now").textContent = "⚠ 음성 파일을 불러오지 못했어요. 유튜브로 듣기를 이용해 주세요."; });
+  $("seek").addEventListener("input", () => { dragging = true; const d = P.dur(); if (d < 1e8) $("curT").textContent = fmt($("seek").value / 1000 * d); });
+  $("seek").addEventListener("change", async () => { await P.readyP; const d = P.dur(); if (d < 1e8) P.seek($("seek").value / 1000 * d); dragging = false; });
 
-  async function playLine(i) {
-    i = Math.max(0, Math.min(lines.length - 1, i));
-    loopIdx = i; setActive(i);
-    await E.seek(T[i]); E.play();
-  }
-  lines.forEach((l, i) => l.addEventListener("click", () => playLine(i)));
-  $("btnPlay").onclick = () => E.paused() ? E.play() : E.pause();
-  $("btnPrev").onclick = () => playLine((cur < 0 ? 0 : cur) - 1);
-  $("btnNext").onclick = () => playLine(cur + 1);
-  $("seek").addEventListener("input", e => { seeking = true; $("cur").textContent = fmt(+e.target.value); });
-  $("seek").addEventListener("change", e => { E.seek(+e.target.value); seeking = false; loopIdx = idxAt(+e.target.value); });
-  $("rate").onchange = e => E.rate(+e.target.value);
-  $("optKo").checked = store.get("cs_ko", true);
-  document.body.classList.toggle("noko", !$("optKo").checked);
-  $("optKo").onchange = e => { document.body.classList.toggle("noko", !e.target.checked); store.set("cs_ko", e.target.checked); };
-  $("optPy").checked = store.get("cs_py", true);
-  document.body.classList.toggle("nopy", !$("optPy").checked);
-  $("optPy").onchange = e => { document.body.classList.toggle("nopy", !e.target.checked); store.set("cs_py", e.target.checked); };
-  $("optLoop").onchange = e => { loopIdx = e.target.checked ? Math.max(cur, 0) : -1; };
-  document.addEventListener("keydown", e => {
-    if (e.code === "Space" && !/INPUT|SELECT|BUTTON|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); $("btnPlay").click(); }
+  $("lines").addEventListener("click", e => {
+    const l = e.target.closest(".line"); if (!l) return;
+    const i = +l.dataset.i;
+    if (document.body.classList.contains("hide-es") && i !== cur) l.classList.toggle("peek");
+    loopIdx = i; setActive(i); seekPlay(T[i]);
   });
-  setMode(mode, false);
+  $("optLoop").onchange = () => { loopIdx = cur; };
+  $("play").onclick = async () => { await P.readyP; if (playing()) P.pause(); else { if (cur < 0 && T.length) P.seek(T[0]); P.play(); } };
+  const step = d => { const i = Math.min(T.length - 1, Math.max(0, (cur < 0 ? 0 : cur) + d)); loopIdx = i; setActive(i); seekPlay(T[i]); };
+  $("prev").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
+  $("rate").value = String(store.get("cs_rate", 1));
+  P.readyP.then(() => P.rate(+$("rate").value));
+  $("rate").onchange = e => { store.set("cs_rate", +e.target.value); P.rate(+e.target.value); };
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input,select,textarea") || !$("pane-listen").classList.contains("on")) return;
+    if (e.code === "Space") { e.preventDefault(); $("play").click(); }
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+
+  // 예습 완료 체크
+  const doneKey = m.date + (ex ? "|" + ex.id : "");
+  const done = store.get("cs_done", {});
+  const paintDone = () => { $("doneBtn").textContent = done[doneKey] ? "✅ 예습 완료! (다시 누르면 취소)" : "🎉 이 모임 예습 완료하기"; };
+  $("doneBtn").onclick = () => { if (done[doneKey]) delete done[doneKey]; else done[doneKey] = Date.now(); store.set("cs_done", done); paintDone(); };
+  paintDone();
+
+  // ---------- 정리 (문법·표현) ----------
+  // 예문은 [중국어, 한국어] 또는 [중국어, 병음, 한국어]
+  const exRow = r => {
+    const [src, a, b] = r, py = r.length > 2 ? a : "", ko = r.length > 2 ? b : a;
+    return `<div class="ex">${PYL(src, py)}<div class="es" lang="zh-CN">${ZH(src, py)} ${sayBtn(src)}</div><div class="ko">${esc(ko)}</div></div>`;
+  };
+  if (hasGram) {
+    let g = "";
+    for (const c of L.grammar || []) {
+      g += `<section class="card gcard"><h3>${esc(c.title)}</h3>${c.lead ? `<p class="lead">${esc(c.lead)}</p>` : ""}`;
+      if (c.table) g += `<div class="tblwrap"><table class="tbl"><thead><tr>${c.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${c.table.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      if (c.examples) g += c.examples.map(exRow).join("");
+      if (c.tip) g += `<div class="tip">💡 ${esc(c.tip)}</div>`;
+      g += `</section>`;
+    }
+    if ((L.phrases || []).length) g += `<section class="card gcard"><h3>🗣 따라 말해 보기 — 핵심 문장</h3>${L.phrases.map(exRow).join("")}</section>`;
+    $("pane-grammar").innerHTML = g;
+  }
+
+  // ---------- 단어장 ----------
+  const vkey = "cs_vocab_" + m.date + (ex ? "_" + ex.id : "");
+  const known = new Set(store.get(vkey, []));
+  const groups = (L.vocab || []).map((g, gi) => ({ title: g.title, rows: g.rows.map((r, ri) => {
+    const [w, py, mean] = r.length > 2 ? r : [r[0], "", r[1]];
+    return { id: gi + "-" + ri, w, py, mean };
+  }) }));
+  const total = groups.reduce((s, g) => s + g.rows.length, 0);
+  let vfilter = "all";
+  $("pane-vocab").innerHTML = `<div class="vtools">
+      <div class="seg" id="vseg"><button data-f="all" aria-pressed="true">전체</button><button data-f="todo" aria-pressed="false">못 외운 것</button><button data-f="known" aria-pressed="false">외운 것</button></div>
+      <label class="opts" style="margin:0"><input type="checkbox" id="optCover"> 뜻 가리기</label>
+      <span class="hint" id="vcount"></span>
+    </div><div id="vlist"></div><p class="hint">외운 단어 기록은 이 기기에만 저장돼요. 뜻을 가린 뒤 단어를 누르면 뜻이 보여요.</p>`;
+  function renderVocab() {
+    $("vlist").innerHTML = groups.map(g => {
+      const rows = g.rows.filter(v => vfilter === "all" || (vfilter === "known") === known.has(v.id));
+      if (!rows.length) return "";
+      return `<div class="vgroup">${groups.length > 1 ? `<h2>${esc(g.title)}</h2>` : ""}<div class="vgrid">${rows.map(v => {
+        const k = known.has(v.id);
+        return `<div class="vcard${k ? " known" : ""}" data-k="${v.id}">
+          <div>${PYL(v.w, v.py)}<span class="w" lang="zh-CN">${ZH(v.w, v.py)}</span> ${sayBtn(v.w)}<div class="m">${esc(v.mean)}</div></div>
+          <div class="acts"><button class="k">${k ? "✓ 외웠어요" : "외웠어요"}</button></div></div>`;
+      }).join("")}</div></div>`;
+    }).join("") || '<p class="hint">해당하는 단어가 없어요.</p>';
+    $("vcount").textContent = `${known.size} / ${total} 외움`;
+  }
+  $("vseg").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    vfilter = b.dataset.f;
+    $("vseg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderVocab();
+  };
+  $("vlist").addEventListener("click", e => {
+    const card = e.target.closest(".vcard"); if (!card) return;
+    if (e.target.closest(".k")) {
+      const k = card.dataset.k;
+      if (known.has(k)) known.delete(k); else known.add(k);
+      store.set(vkey, [...known]); renderVocab();
+    } else card.classList.toggle("open");
+  });
+  bindOpt("optCover", "cs_cover", false, v => document.body.classList.toggle("cover", v));
+  renderVocab();
+
+  // ---------- 퀴즈 ----------
+  const quiz = L.quiz || [];
+  let answered = 0, correct = 0;
+  function renderQuiz() {
+    answered = 0; correct = 0;
+    $("pane-quiz").innerHTML = `<div class="score" id="score"></div>` +
+      quiz.map((q, qi) => `<section class="card qcard" data-q="${qi}">
+        <div class="qn">문제 ${qi + 1}</div><div class="q" lang="zh-CN">${esc(q.q)}</div>
+        ${q.options.map((o, oi) => `<button class="opt" data-o="${oi}" lang="zh-CN">${esc(o)}</button>`).join("")}
+        <div class="explain" hidden>${esc(q.explain || "")}</div></section>`).join("") +
+      `<div class="done-box"><button class="btn" id="retry">🔄 다시 풀기</button></div>`;
+    paintScore();
+    $("retry").onclick = () => { renderQuiz(); window.scrollTo(0, 0); };
+  }
+  function paintScore() {
+    $("score").textContent = answered === quiz.length
+      ? `🎯 결과: ${quiz.length}문제 중 ${correct}개 정답! ${correct === quiz.length ? "太棒了！🎉" : correct >= quiz.length * 0.7 ? "很好！👏" : "加油！다시 도전해 봐요 💪"}`
+      : `${answered} / ${quiz.length} 풀었어요 · 정답 ${correct}개`;
+  }
+  if (hasQuiz) {
+    $("pane-quiz").addEventListener("click", e => {
+      const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+      const card = b.closest(".qcard"), q = quiz[+card.dataset.q], pick = +b.dataset.o;
+      card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (+o.dataset.o === q.answer) o.classList.add("right"); });
+      if (pick !== q.answer) b.classList.add("wrong"); else correct++;
+      answered++;
+      card.querySelector(".explain").hidden = false;
+      paintScore();
+    });
+    renderQuiz();
+  }
 
   // ---------- 교재 ----------
   let bookLoaded = false;
   async function loadBook() {
     if (bookLoaded) return; bookLoaded = true;
-    $("wbtools").innerHTML = m.pdf ? `<a class="btn ghost" href="${base + m.pdf}" target="_blank" rel="noopener">📄 PDF 열기</a>
-      <a class="btn primary" href="${base + m.pdf}" download="중국어_교재_${m.date}.pdf">⬇ PDF 저장</a>` : "";
+    const pane = $("pane-book");
+    const pdf = m.pdf ? base + m.pdf : "";
+    pane.innerHTML = `<section class="card gcard pdfcard"><h3>📄 모임 교재</h3>
+      <p class="lead">${esc(m.title)} — 모임 때 함께 보는 교재예요. 빈칸 문제는 인쇄하거나 노트에 써 보세요. 정답은 교재 맨 뒤 부록에 있어요.</p>
+      ${pdf ? `<div class="btns"><a class="btn primary" href="${esc(pdf)}" download="중국어_교재_${esc(m.date)}.pdf">⬇️ PDF 다운로드</a><a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">👀 바로 보기</a></div>` : ""}
+    </section><div id="wb"></div>`;
     const wb = $("wb");
     if (m.workbookHtml) {
       wb.innerHTML = '<p class="hint">교재를 불러오는 중…</p>';
@@ -207,9 +373,6 @@
       const root = host.attachShadow({ mode: "open" });
       root.innerHTML = `<style>${css}.wbroot{padding-top:4px}</style><div class="wbroot">${doc.body.innerHTML}</div>`;
       wb.replaceChildren(host);
-      const p = document.createElement("p"); p.className = "hint";
-      p.textContent = "빈칸 문제는 PDF를 인쇄하거나, 노트에 따로 써 보세요. 정답은 교재 맨 뒤 부록에 있어요.";
-      wb.prepend(p);
     } else if (m.pages) {
       let im = '<p class="hint">페이지를 누르면 크게 볼 수 있어요. (두 손가락으로 확대 가능)</p><div class="pages">';
       for (let i = 1; i <= m.pages; i++) {
@@ -217,39 +380,11 @@
         im += `<a href="${f}" target="_blank" rel="noopener"><img src="${f}" loading="lazy" alt="교재 ${i}쪽"></a>`;
       }
       wb.innerHTML = im + "</div>";
-    } else wb.innerHTML = '<p class="hint">이번 주 교재는 준비 중이에요.</p>';
+    } else if (pdf) {
+      wb.innerHTML = `<iframe class="pdfview" src="${esc(pdf)}" title="모임 교재"></iframe>`;
+    }
   }
 
-  // ---------- 단어장 ----------
-  const vkey = "cs_vocab_" + m.date + (ex ? "_" + ex.id : "");
-  const known = new Set(store.get(vkey, []));
-  let vh = "";
-  data.vocab.forEach((g, gi) => {
-    vh += `<div class="vgroup"><h3>${esc(g.title)}</h3>`;
-    g.rows.forEach((r, ri) => {
-      const [w, py, mean] = r.length > 2 ? r : [r[0], "", r[1]];
-      const id = gi + "-" + ri;
-      vh += `<label class="vrow${known.has(id) ? " done" : ""}" data-id="${id}"><input type="checkbox"${known.has(id) ? " checked" : ""} aria-label="외웠어요">
-        <span class="w">${(py && ruby(w, py)) ? `<span class="rb" lang="zh-CN">${ruby(w, py)}</span>` : `<span lang="zh-CN">${esc(w)}</span>${py ? `<small class="vpy">${esc(py)}</small>` : ""}`}</span><span class="m">${esc(mean)}</span></label>`;
-    });
-    vh += "</div>";
-  });
-  $("vlist").innerHTML = vh;
-  const total = document.querySelectorAll(".vrow").length;
-  const prog = () => $("vprog").textContent = `외운 단어 ${known.size} / ${total}개 · 체크한 기록은 이 기기에만 저장돼요.`;
-  prog();
-  $("vlist").addEventListener("change", e => {
-    const row = e.target.closest(".vrow"); const id = row.dataset.id;
-    e.target.checked ? known.add(id) : known.delete(id);
-    row.classList.toggle("done", e.target.checked);
-    store.set(vkey, [...known]); prog();
-  });
-  $("vlist").addEventListener("click", e => {
-    if (e.target.classList.contains("m") && document.body.classList.contains("hidemean")) { e.preventDefault(); e.target.closest(".vrow").classList.toggle("peek"); }
-  });
-  const tog = (btn, cls) => { const on = btn.getAttribute("aria-pressed") !== "true"; btn.setAttribute("aria-pressed", on); document.body.classList.toggle(cls, on); };
-  $("vHide").onclick = e => { tog(e.currentTarget, "hidemean"); document.querySelectorAll(".vrow.peek").forEach(r => r.classList.remove("peek")); };
-  $("vUndone").onclick = e => tog(e.currentTarget, "undone");
-
+  // 홈의 「교재 보기」(#book)·「예습하기」(#listen) 링크도 그대로 열려요
   showTab(location.hash.slice(1));
 })();
