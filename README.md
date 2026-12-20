@@ -2,7 +2,7 @@
 
 주소: https://lkj640.github.io/carrot_chinese/
 
-시즌 2 (2026-12-28~): 매주 월요일 오후 7~9시 · Chinese Daily Podcast HSK 3급 이상 46편, 주제별 8단원 + 명절 특집 (진행표: `python3 tools/season2_plan.py` → plan.json). 12/21 준비 모임.
+시즌 2 (2026-12-28~): 매주 월요일 오후 7~9시 · Chinese Daily Podcast HSK 3급 이상 중 일반 주제 40편, 7단원 (중국에 치우친 주제는 뺌) (진행표: `python3 tools/season2_plan.py` → plan.json). 12/21 준비 모임.
 
 시즌 1 (2026-10-29~12-03): 목요일 저녁 · Learn Chinese with Pipo HSK 1-2 (순서표는 tools/plan_season1_pipo.json)
 
