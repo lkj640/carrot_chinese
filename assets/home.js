@@ -25,11 +25,14 @@
       <div class="es" lang="zh-CN">${esc(next.es || "")}</div>
       <dl class="info">
         <dt>📅 일시</dt><dd>${fmtDate(next.date)} ${esc(next.time || D.time)}</dd>
-        <dt>📍 장소</dt><dd>${(next.mapUrl || D.mapUrl) ? `<a href="${esc(next.mapUrl || D.mapUrl)}" target="_blank" rel="noopener">${esc(next.place || D.place)}</a>` : esc(next.place || D.place)}</dd>
+        <dt>📍 장소</dt><dd>${(next.mapUrl || D.mapUrl) ? `<a href="${esc(next.mapUrl || D.mapUrl)}" target="_blank" rel="noopener">${esc(next.place || D.place)}</a>` : esc(next.place || D.place)}${next.placeNote ? `<br><span class="hint">${esc(next.placeNote)}</span>` : ""}</dd>
         <dt>🎒 준비물</dt><dd>${esc(next.bring || D.bring)}</dd>
       </dl>
+      ${next.tags ? `<div class="chips">${next.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+      ${next.greeting ? `<div class="msg greet">${next.greeting.map(p => `<p>${esc(p)}</p>`).join("")}
+        ${next.greetingZh ? `<details class="zhgreet"><summary>🇨🇳 中文 공지 보기</summary><div lang="zh-CN">${next.greetingZh.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>` : ""}</div>` : ""}
       ${next.notice ? `<div class="msg">${esc(next.notice)}</div>` : ""}
-      ${next.topics ? `<b style="font-size:14px">이번 주에 배울 내용</b><ul class="topics">${next.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      ${next.topics ? `<b style="font-size:14px">이번 모임에서 할 이야기</b><ul class="topics">${next.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${next.extras && next.extras.length ? `<b style="font-size:14px;display:block;margin-top:14px">추가 자료</b><div class="extras">${next.extras.map((e, i) => `<a href="${link(next)}&x=${encodeURIComponent(e.id)}">
           <span class="em">${esc(e.emoji || "📎")}</span><span><span class="d">자료 ${i + 2}${e.channel ? " · " + esc(e.channel) : ""}${e.duration ? " · " + esc(e.duration) : ""}</span><br>
           <span class="t">${esc(e.title)}</span><br><span class="d">${esc(e.es || "")}</span></span></a>`).join("")}</div>` : ""}

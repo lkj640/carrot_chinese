@@ -480,3 +480,10 @@ rt { color: color-mix(in srgb, var(--zhu) 70%, var(--mut)); }
 .tip.why b { color: var(--zhu); }
 .tq-hl { font-size: 13px; font-weight: 700; color: var(--gc); margin: 10px 0 6px; }
 @media (max-width: 520px) { .tq-q { font-size: calc(20px * var(--z)); } .tq-q:has(ruby) { line-height: 1.9; } .hero::after { width: 34px; height: 34px; font-size: 20px; } }
+
+/* 홈 공지: 모임장 인사말 (한국어 + 中文 접기) */
+.msg.greet p { margin: 0 0 6px; line-height: 1.65; }
+.zhgreet { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.zhgreet summary { cursor: pointer; font-weight: 600; color: var(--zhu); font-size: 13.5px; }
+.zhgreet [lang] p { font-size: 15px; line-height: 1.75; }
+.notice .chips { margin: 4px 0 2px; }
