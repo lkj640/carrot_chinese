@@ -35,7 +35,7 @@
           <span class="t">${esc(e.title)}</span><br><span class="d">${esc(e.es || "")}</span></span></a>`).join("")}</div>` : ""}
       ${next.noPage ? "" : `<div class="btns">
         <a class="btn primary" href="${link(next)}#listen">🎧 예습하기</a>
-        <a class="btn" href="${link(next)}#book">📘 교재 보기</a>
+        <a class="btn" href="${link(next)}#talk">💬 토론 주제 보기</a>
       </div>`}
     </section>`;
   } else {
@@ -95,5 +95,5 @@
   app.innerHTML = html.replace("<!--plan-->", planHtml);
   document.getElementById("foot").innerHTML =
     `영상 출처: ${plan && plan.sourceUrl ? `<a href="${esc(plan.sourceUrl)}" target="_blank" rel="noopener">${esc(plan.source)}</a> · ` : ""}<a href="${esc(data.site.sourceUrl)}" target="_blank" rel="noopener">${esc(data.site.source)}</a><br>
-     병음·한국어 번역과 교재는 스터디 학습용으로 만든 자료예요.`;
+     병음·한국어 번역과 토론 주제는 스터디 학습용으로 만든 자료예요.`;
 })();

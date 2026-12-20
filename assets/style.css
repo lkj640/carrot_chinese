@@ -388,3 +388,95 @@ h3.sec { display: flex; align-items: baseline; border-bottom: 2px solid var(--li
 /* 모임 페이지: 단어장 묶음 제목 */
 .vgroup h2 { font-size: 16px; margin: 22px 0 8px; }
 .vgroup:first-child h2 { margin-top: 6px; }
+
+/* ================================================================
+   중국풍 테마 — 朱红(주홍)·金(금색)·宣纸(화선지) 바탕, 回纹(회문) 띠, 도장(印章), 명조(宋体) 제목
+   ================================================================ */
+:root, :root:not([data-theme="light"]) {
+  --zhu: #b3261e; --zhu2: #8e1b15; --gold: #c9971c; --gold2: #f3d98b; --paper: #fbf6ea; --jade: #1f6f5c;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "AppleMyungjo", "Noto Serif KR", serif;
+  --bg: #fbf6ea; --fg: #2b1d16; --mut: #76655a; --line: #e5d6bb;
+  --h: #fdeee7; --y: #edf5f0; --g: #fbf1d8;
+  --hc: #b3261e; --yc: #1f6f5c; --gc: #9a6b00;
+  --act: #c9971c; --bar: #fbf6eaee; --zebra: #f6eedd; --best: #fcf1d3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zhu: #e0574c; --zhu2: #a8332b; --gold: #e2b84a; --gold2: #6b5420; --paper: #1b1412; --jade: #5fbfa3;
+    --bg: #1b1412; --fg: #f2e6d6; --mut: #b4a392; --line: #3e2f27;
+    --h: #34191a; --y: #13291f; --g: #2e2512;
+    --hc: #f07a6e; --yc: #6fd0b2; --gc: #e2b84a;
+    --act: #e2b84a; --bar: #1b1412ee; --zebra: #241b17; --best: #2e2512;
+    color-scheme: dark;
+  }
+}
+/* 回纹 무늬 (금색 선) */
+:root { --huiwen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11h11V1H3v7h5V4H6' fill='none' stroke='%23f3d98b' stroke-width='1.4'/%3E%3Cpath d='M12 1h11v10h-8V4h5v4h-2' fill='none' stroke='%23f3d98b' stroke-width='1.4'/%3E%3C/svg%3E"); }
+body { background: var(--bg); }
+body::before { content: ""; display: block; height: 14px; background: var(--huiwen) repeat-x center / 24px 12px, linear-gradient(var(--zhu), var(--zhu2)); border-bottom: 2px solid var(--gold); }
+h1, h2, h3, .hero h1, header.site h1, .notice h2, .tq-n, .stage summary, .gcard h3 { font-family: var(--serif); letter-spacing: -.2px; }
+a { color: var(--zhu); }
+
+/* 홈 머리말: 붉은 도장 */
+header.site { position: relative; padding: 26px 0 12px; border-bottom: 1px solid var(--line); }
+header.site h1 { font-size: 26px; color: var(--zhu); }
+header.site::after { content: "中文"; position: absolute; right: 2px; top: 22px; writing-mode: vertical-rl; font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: 2px; color: #fff; background: var(--zhu); border-radius: 6px; padding: 6px 5px; box-shadow: inset 0 0 0 2px var(--zhu), inset 0 0 0 3.5px #fff6; transform: rotate(-4deg); }
+header.site p { padding-right: 44px; }
+
+/* 카드: 화선지 위의 금테 */
+.card, .tq, .qcard, .notice, .plan { background: color-mix(in srgb, var(--bg) 60%, #fff); }
+.notice { border: 1px solid var(--gold); border-top: 4px solid var(--zhu); box-shadow: 0 2px 0 var(--gold2); }
+.notice .es, .hero .es { color: var(--zhu); font-family: var(--serif); }
+.notice .dday { color: var(--zhu); font-family: var(--serif); font-size: 18px; }
+.chip.red { background: var(--zhu); border-color: var(--zhu); color: #fff; }
+.chip.yel { background: var(--gold2); color: #5a3d00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip.yel { color: var(--gold); } }
+h3.sec, .langhead, h2, .gcard h3 { border-bottom: 2px solid var(--gold); }
+h3.sec::before, h2.secT::before, .gcard h3::before { content: "◆"; color: var(--zhu); font-size: .7em; margin-right: 8px; vertical-align: 2px; }
+.btn.primary { background: var(--zhu); border-color: var(--zhu); }
+.btn:hover { border-color: var(--zhu); }
+.pbar i { background: linear-gradient(90deg, var(--zhu), var(--gold)); }
+.wk.cur { background: var(--best); border-color: var(--gold); }
+.wk.cur .st, .wk.cur .n { color: var(--zhu); }
+.item, .wk:nth-of-type(even) { background: var(--zebra); }
+.item:hover { border-color: var(--gold); }
+.item .em { filter: saturate(1.1); }
+
+/* 모임 페이지 */
+.topbar { background: var(--bg); border-bottom: 2px solid var(--gold); }
+.back { color: var(--zhu); font-family: var(--serif); }
+.tabs button[aria-selected="true"] { color: var(--zhu); border-bottom-color: var(--zhu); }
+.hero { position: relative; }
+.hero h1 { color: var(--fg); padding-right: 50px; }
+.hero::after { content: "学"; position: absolute; right: 0; top: 22px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; font-size: 24px; color: #fff; background: var(--zhu); border-radius: 6px; box-shadow: inset 0 0 0 3px var(--zhu), inset 0 0 0 4.5px #fff8; transform: rotate(5deg); }
+.cast b.sp0, .sp0 .who { color: var(--zhu); } .cast b.sp1, .sp1 .who { color: var(--jade); }
+.line { border-radius: 4px 12px 4px 12px; }
+.line.sp0 { background: var(--h); border-left: 3px solid color-mix(in srgb, var(--zhu) 45%, transparent); }
+.line.sp1 { background: var(--y); border-left: 3px solid color-mix(in srgb, var(--jade) 45%, transparent); }
+.line.active { border-color: var(--gold); border-left-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 35%, transparent); }
+.line.active .es::before { color: var(--zhu); }
+rt { color: color-mix(in srgb, var(--zhu) 70%, var(--mut)); }
+.seg button[aria-pressed="true"] { background: var(--zhu); }
+.opts input, .ctrl input[type=range] { accent-color: var(--zhu); }
+.ytbox { border: 2px solid var(--gold); }
+.bar { border-top: 2px solid var(--gold); }
+.ib.play { background: var(--zhu); }
+.ex { background: var(--best); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; }
+.tip { border-left-color: var(--zhu); background: var(--h); }
+.score { background: var(--gold2); color: #4a3200; }
+.vcard .m { color: var(--zhu); }
+
+/* 토론 탭 */
+.talk .lead { color: var(--mut); }
+.tq { position: relative; border: 1px solid var(--gold); border-top: 4px solid var(--zhu); border-radius: 10px; padding: 14px 16px 12px; margin: 14px 0; }
+.tq-n { font-size: 13px; font-weight: 700; color: var(--zhu); letter-spacing: 1px; }
+.tq-q { font-size: calc(19px * var(--z)); font-weight: 700; margin: 4px 0 2px; }
+.tq-q:has(ruby) { line-height: 2.2; }
+.tq > .ko { color: var(--mut); font-size: calc(15px * var(--z)); }
+.tq-play { margin: 8px 0 2px; font: inherit; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--gold); background: var(--bg); color: var(--zhu); cursor: pointer; }
+.tq-play:hover { background: var(--best); }
+.tip.why { margin: 10px 0; line-height: 1.6; }
+.tip.why b { color: var(--zhu); }
+.tq-hl { font-size: 13px; font-weight: 700; color: var(--gc); margin: 10px 0 6px; }
+@media (max-width: 520px) { .tq-q { font-size: calc(20px * var(--z)); } .tq-q:has(ruby) { line-height: 1.9; } .hero::after { width: 34px; height: 34px; font-size: 20px; } }

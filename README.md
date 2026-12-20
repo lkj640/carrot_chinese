@@ -11,7 +11,7 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 첫 화면 — 다음 모임 공지 + 46주 학습 순서 + 모임 목록 |
-| `meeting.html?d=YYYY-MM-DD` | 모임별 페이지 — 듣기(유튜브) · 교재 · 단어장 |
+| `meeting.html?d=YYYY-MM-DD` | 모임별 페이지 — 듣기(유튜브) · 토론 주제 · 정리 · 단어장 · 퀴즈 |
 | `meetings.json` | **모임 목록과 공지. 매주 여기에 한 항목만 추가해요.** 시간·장소 기본값은 `defaults` |
 | `plan.json` | 46주 학습 순서 (1주차 = 2026-10-29, 매주 목요일) |
 | `meetings/<날짜>/` | `data.json`(汉字·병음·번역·단어), `workbook.html`, `workbook.pdf` |

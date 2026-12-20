@@ -1,5 +1,5 @@
 // 모임 페이지 — 충호의 어학 열공 사이트 강의 페이지(lesson.html)와 같은 구성:
-// 듣기 · 정리 · 단어장 · 퀴즈 (+ 이 스터디의 교재 PDF)
+// 듣기 · 토론 · 정리 · 단어장 · 퀴즈
 (async () => {
   const { lab, esc, ruby, fmtDate, store, load } = CS;
   const $ = id => document.getElementById(id);
@@ -59,11 +59,11 @@
   // ---------- 탭 ----------
   const tabs = [...document.querySelectorAll(".tabs button")];
   const hasGram = (L.grammar || []).length > 0 || (L.phrases || []).length > 0;
-  const hasQuiz = (L.quiz || []).length > 0, hasBook = !!(m.pdf || m.workbookHtml || m.pages);
+  const hasQuiz = (L.quiz || []).length > 0, hasTalk = !!(L.discussion && (L.discussion.topics || []).length);
   tabs.forEach(b => {
     if (b.dataset.tab === "grammar") b.hidden = !hasGram;
     if (b.dataset.tab === "quiz") b.hidden = !hasQuiz;
-    if (b.dataset.tab === "book") b.hidden = !hasBook;
+    if (b.dataset.tab === "talk") b.hidden = !hasTalk;
   });
   const TABS = tabs.filter(b => !b.hidden).map(b => b.dataset.tab);
   function showTab(name) {
@@ -71,7 +71,6 @@
     tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
     document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + name));
     $("bar").style.display = name === "listen" ? "" : "none";
-    if (name === "book") loadBook();
     window.scrollTo(0, 0);
   }
   tabs.forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.tab); showTab(b.dataset.tab); });
@@ -353,38 +352,28 @@
     renderQuiz();
   }
 
-  // ---------- 교재 ----------
-  let bookLoaded = false;
-  async function loadBook() {
-    if (bookLoaded) return; bookLoaded = true;
-    const pane = $("pane-book");
-    const pdf = m.pdf ? base + m.pdf : "";
-    pane.innerHTML = `<section class="card gcard pdfcard"><h3>📄 모임 교재</h3>
-      <p class="lead">${esc(m.title)} — 모임 때 함께 보는 교재예요. 빈칸 문제는 인쇄하거나 노트에 써 보세요. 정답은 교재 맨 뒤 부록에 있어요.</p>
-      ${pdf ? `<div class="btns"><a class="btn primary" href="${esc(pdf)}" download="중국어_교재_${esc(m.date)}.pdf">⬇️ PDF 다운로드</a><a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">👀 바로 보기</a></div>` : ""}
-    </section><div id="wb"></div>`;
-    const wb = $("wb");
-    if (m.workbookHtml) {
-      wb.innerHTML = '<p class="hint">교재를 불러오는 중…</p>';
-      const src = await fetch(base + m.workbookHtml).then(r => r.text());
-      const doc = new DOMParser().parseFromString(src, "text/html");
-      const css = [...doc.querySelectorAll("style")].map(s => s.textContent).join("\n").replace(/(^|[}\s,])body\{/g, "$1.wbroot{");
-      const host = document.createElement("div"); host.className = "wbhost";
-      const root = host.attachShadow({ mode: "open" });
-      root.innerHTML = `<style>${css}.wbroot{padding-top:4px}</style><div class="wbroot">${doc.body.innerHTML}</div>`;
-      wb.replaceChildren(host);
-    } else if (m.pages) {
-      let im = '<p class="hint">페이지를 누르면 크게 볼 수 있어요. (두 손가락으로 확대 가능)</p><div class="pages">';
-      for (let i = 1; i <= m.pages; i++) {
-        const f = `${base}pages/p${String(i).padStart(2, "0")}.jpg`;
-        im += `<a href="${f}" target="_blank" rel="noopener"><img src="${f}" loading="lazy" alt="교재 ${i}쪽"></a>`;
-      }
-      wb.innerHTML = im + "</div>";
-    } else if (pdf) {
-      wb.innerHTML = `<iframe class="pdfview" src="${esc(pdf)}" title="모임 교재"></iframe>`;
-    }
+  // ---------- 토론 (그 주에 영상을 보고 이야기할 주제 · 고른 이유) ----------
+  if (hasTalk) {
+    const D = L.discussion;
+    $("pane-talk").innerHTML = `<section class="card gcard talk"><h3>💬 ${esc(D.title || "이번 주 토론 주제")}</h3>
+        ${D.intro ? `<p class="lead">${esc(D.intro)}</p>` : ""}</section>` +
+      D.topics.map((q, i) => `<section class="tq">
+        <div class="tq-n">主题 ${i + 1} · 토론 주제 ${i + 1}</div>
+        ${PYL(q.zh, q.py)}<div class="tq-q es" lang="zh-CN">${ZH(q.zh, q.py)} ${sayBtn(q.zh)}</div>
+        <div class="ko">${esc(q.ko)}</div>
+        ${q.t != null ? `<button class="tq-play" data-t="${q.t}">▶ 관련 장면 ${fmt(q.t)}부터 듣기</button>` : ""}
+        ${q.why ? `<div class="tip why"><b>🎯 이 주제를 고른 이유</b><br>${esc(q.why)}</div>` : ""}
+        ${(q.hints || []).length ? `<div class="tq-hl">💡 이렇게 말해 봐요</div>${q.hints.map(exRow).join("")}` : ""}
+      </section>`).join("");
+    $("pane-talk").addEventListener("click", e => {
+      const b = e.target.closest(".tq-play"); if (!b) return;
+      history.replaceState(null, "", "#listen"); showTab("listen");
+      const i = Math.max(0, idxAt(+b.dataset.t));
+      loopIdx = i; setActive(i); lines[i].scrollIntoView({ block: "center" }); seekPlay(T[i]);
+    });
   }
 
-  // 홈의 「교재 보기」(#book)·「예습하기」(#listen) 링크도 그대로 열려요
+  // 홈의 「토론 주제」(#talk)·「예습하기」(#listen) 링크로 바로 열려요 (예전 #book 링크는 토론 탭으로)
+  if (location.hash === "#book") history.replaceState(null, "", hasTalk ? "#talk" : "#listen");
   showTab(location.hash.slice(1));
 })();
