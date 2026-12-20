@@ -6,6 +6,8 @@
   const fmt = t => { t = Math.max(0, t | 0); return (t / 60 | 0) + ":" + String(t % 60).padStart(2, "0"); };
   // 한자 위에 글자마다 병음(ruby). 글자 수와 음절 수가 안 맞으면 병음을 위에 한 줄로.
   const ZH = (zh, py) => { const r = py && ruby(zh, py); return r || esc(zh); };
+  // 대본 문장: 글자 하나하나를 따로 감싸서, 읽는 위치를 글자 단위로 색칠할 수 있게 해요
+  const ZHK = (zh, py) => { const r = py && ruby(zh, py); return r || [...String(zh)].map(c => /\p{Script=Han}/u.test(c) ? `<span class="u">${esc(c)}</span>` : esc(c)).join(""); };
   const PYL = (zh, py) => py && !ruby(zh, py) ? `<div class="py">${esc(py)}</div>` : "";
   const sayBtn = text => `<button class="say" data-say="${esc(text)}" aria-label="발음 듣기">🔊</button>`;
   function say(text) {
@@ -85,7 +87,7 @@
     opts += `<option value="${si}">${fmt(t0)} · ${esc(s.title)}</option>`;
     for (const l of s.lines) {
       html += `<div class="line ${SP[l.s] || "sp2"}" data-i="${n++}" data-t="${l.t}"><div class="who">${esc((s.who && s.who[l.s]) || who[l.s] || l.s)}<span class="ts">${fmt(l.t)}</span></div>
-        <div class="txt">${PYL(l.es, l.py)}<div class="es" lang="zh-CN">${ZH(l.es, l.py)}</div><div class="ko">${esc(l.ko)}</div></div></div>`;
+        <div class="txt">${PYL(l.es, l.py)}<div class="es" lang="zh-CN">${ZHK(l.es, l.py)}</div><div class="ko">${esc(l.ko)}</div></div></div>`;
     }
   });
   $("lines").innerHTML = html;
@@ -106,6 +108,7 @@
   bindOpt("optKo", "cs_ko", true, v => document.body.classList.toggle("no-ko", !v));
   bindOpt("optHide", "cs_hide", false, v => document.body.classList.toggle("hide-es", v));
   bindOpt("optScroll", "cs_scroll", true, () => {});
+  bindOpt("optKara", "cs_kara", true, () => {});
 
   // 글자 크기 (보통 · 크게 · 아주 크게) — 대본·정리·단어장·퀴즈 모두에 적용
   const setZoom = z => {
@@ -201,9 +204,29 @@
   // ---------- 화면 동기화 ----------
   let cur = -1, loopIdx = -1;
   const idxAt = t => { let lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { const k = (lo + hi) >> 1; if (T[k] <= t + 0.15) { r = k; lo = k + 1; } else hi = k - 1; } return r; };
+  // ---------- 읽는 글자 색칠 (노래방처럼) ----------
+  // 글자별 시각 정보는 없어서, 문장 시작~끝 사이를 글자 수로 나눠 추정해요.
+  // 문장 뒤에 쉬는 시간이 길면 그만큼 기다리지 않도록 한 글자에 최대 0.5초로 잡아요.
+  const units = i => lines[i]._u || (lines[i]._u = [...lines[i].querySelectorAll(".es ruby, .es .u")]);
+  let karaN = -1;
+  function paintKara(t) {
+    if (cur < 0) return;
+    const u = units(cur);
+    let n = u.length;
+    if ($("optKara").checked && u.length) {
+      const st = T[cur], next = cur + 1 < T.length ? T[cur + 1] : P.dur();
+      const end = Math.max(st + 0.3, Math.min(next - 0.2, st + 0.35 + u.length * 0.5));
+      n = Math.max(0, Math.min(u.length, Math.ceil((t - st) / (end - st) * u.length)));
+    } else n = -1;
+    if (n === karaN) return;
+    karaN = n;
+    lines[cur].classList.toggle("kara", n >= 0);
+    u.forEach((e, k) => e.classList.toggle("said", k < n));
+  }
   function setActive(i) {
     if (i === cur) return;
-    if (cur >= 0) lines[cur].classList.remove("active");
+    karaN = -1;
+    if (cur >= 0) { lines[cur].classList.remove("active", "kara"); units(cur).forEach(e => e.classList.remove("said")); }
     cur = i;
     if (i < 0) return;
     const l = lines[i];
@@ -219,12 +242,13 @@
       if (t >= end - 0.1 || t < T[loopIdx] - 1) { P.seek(T[loopIdx]); return; }
     }
     setActive(idxAt(t));
+    paintKara(t);
     const d = P.dur();
     if (d && d < 1e8) {
       $("curT").textContent = fmt(t); $("durT").textContent = fmt(d);
       if (!dragging) $("seek").value = Math.round(t / d * 1000);
     }
-  }, 200);
+  }, 100);
   $("seek").addEventListener("input", () => { dragging = true; const d = P.dur(); if (d < 1e8) $("curT").textContent = fmt($("seek").value / 1000 * d); });
   $("seek").addEventListener("change", async () => { await P.readyP; const d = P.dur(); if (d < 1e8) P.seek($("seek").value / 1000 * d); dragging = false; });
 

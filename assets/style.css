@@ -487,3 +487,8 @@ rt { color: color-mix(in srgb, var(--zhu) 70%, var(--mut)); }
 .zhgreet summary { cursor: pointer; font-weight: 600; color: var(--zhu); font-size: 13.5px; }
 .zhgreet [lang] p { font-size: 15px; line-height: 1.75; }
 .notice .chips { margin: 4px 0 2px; }
+
+/* 읽는 글자 색칠 (노래방처럼): 지금 읽는 문장에서 이미 읽은 글자는 주홍색, 아직 안 읽은 글자는 흐리게 */
+.line.kara .es ruby, .line.kara .es .u { color: color-mix(in srgb, var(--fg) 45%, transparent); transition: color .12s; }
+.line.kara .es ruby.said, .line.kara .es .u.said { color: var(--zhu); }
+.line.kara .es ruby.said rt { color: var(--zhu); }
