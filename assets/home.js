@@ -4,7 +4,7 @@
   let data;
   try { data = await load(); } catch (e) { app.innerHTML = '<p class="hint">모임 정보를 불러오지 못했어요. 새로고침해 주세요.</p>'; return; }
   const plan = await fetch("plan.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null);
-  // 학습 순서: 1주차 = plan.start, 매주 일요일 (주차에 "date"가 있으면 그 날짜)
+  // 학습 순서: 1주차 = plan.start, 매주 같은 요일 (주차에 "date"가 있으면 그 날짜)
   const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
   const weeks = plan ? plan.stages.flatMap((st, si) => st.weeks.map(w => ({ ...w, si, date: w.date || addDays(plan.start, 7 * (w.week - 1)) }))) : [];
   const D = data.defaults, today = todayKST();
@@ -33,10 +33,10 @@
       ${next.extras && next.extras.length ? `<b style="font-size:14px;display:block;margin-top:14px">추가 자료</b><div class="extras">${next.extras.map((e, i) => `<a href="${link(next)}&x=${encodeURIComponent(e.id)}">
           <span class="em">${esc(e.emoji || "📎")}</span><span><span class="d">자료 ${i + 2}${e.channel ? " · " + esc(e.channel) : ""}${e.duration ? " · " + esc(e.duration) : ""}</span><br>
           <span class="t">${esc(e.title)}</span><br><span class="d">${esc(e.es || "")}</span></span></a>`).join("")}</div>` : ""}
-      <div class="btns">
+      ${next.noPage ? "" : `<div class="btns">
         <a class="btn primary" href="${link(next)}#listen">🎧 예습하기</a>
         <a class="btn ghost" href="${link(next)}#book">📘 교재 보기</a>
-      </div>
+      </div>`}
     </section>`;
   } else {
     const pw = weeks.find(w => isUpcoming(w.date, today));
@@ -51,7 +51,7 @@
 
   html += "<!--plan-->";
 
-  const item = (m, chip) => `<a class="mitem" href="${link(m)}">
+  const item = (m, chip) => `<a class="mitem" href="${m.noPage ? "#app" : link(m)}">
       <div class="em">${esc(m.emoji || "📗")}</div>
       <div><div class="d">${fmtDate(m.date)} · ${esc(lab(m))} ${chip}</div>
       <div class="t">${esc(m.title)}</div><div class="d">${esc(m.es || "")}${m.extras && m.extras.length ? ` · 📎 추가 자료 ${m.extras.length}개` : ""}</div></div>
@@ -72,7 +72,7 @@
     <section class="card plan">
       <p class="pnote">${esc(plan.note)}</p>
       <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${weeks.length}" aria-valuenow="${done}"><i style="width:${(done / weeks.length * 100).toFixed(1)}%"></i></div>
-      <div class="pstat">${done} / ${weeks.length}주 완료${curW ? ` · 이번 주는 <b>${curW.week}주차 ${esc(curW.title)}</b>` : " · 🎉 완주!"}</div>
+      <div class="pstat">${done} / ${weeks.length}주 완료${curW ? (done === 0 ? ` · 첫 모임은 <b>${fmtDate(curW.date)} ${esc(curW.title)}</b>` : ` · 이번 주는 <b>${curW.week}주차 ${esc(curW.title)}</b>`) : " · 🎉 완주!"}</div>
       ${plan.stages.map((st, si) => {
         const ws = weeks.filter(w => w.si === si);
         const open = curW ? curW.si === si : si === plan.stages.length - 1;
@@ -88,12 +88,12 @@
               <span class="st">${st2 === "done" ? "✓" : st2 === "cur" ? "이번 주" : ""}</span></a>`;
           }).join("")}</details>`;
       }).join("")}
-      <a class="btn ghost plist" href="${esc(plan.playlist)}" target="_blank" rel="noopener">▶ 유튜브 플레이리스트 전체 보기</a>
+      <a class="btn ghost plist" href="${esc(plan.playlist)}" target="_blank" rel="noopener">${esc(plan.playlistLabel || "▶ 유튜브 플레이리스트 전체 보기")}</a>
     </section>`;
   }
 
   app.innerHTML = html.replace("<!--plan-->", planHtml);
   document.getElementById("foot").innerHTML =
-    `영상 출처: <a href="${esc(data.site.sourceUrl)}" target="_blank" rel="noopener">${esc(data.site.source)}</a><br>
+    `영상 출처: ${plan && plan.sourceUrl ? `<a href="${esc(plan.sourceUrl)}" target="_blank" rel="noopener">${esc(plan.source)}</a> · ` : ""}<a href="${esc(data.site.sourceUrl)}" target="_blank" rel="noopener">${esc(data.site.source)}</a><br>
      병음·한국어 번역과 교재는 스터디 학습용으로 만든 자료예요.`;
 })();

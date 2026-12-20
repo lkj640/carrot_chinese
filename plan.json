@@ -1,361 +1,511 @@
 {
- "title": "중국어 HSK 1~2 대화 학습 순서",
- "source": "Learn Chinese with Pipo · Chinese Conversations HSK 1-2 (46편)",
- "playlist": "https://www.youtube.com/playlist?list=PL8CQbq1E20CXMvPI5xL6P77L59vjLsQnK",
- "start": "2026-10-29",
- "note": "매주 목요일 한 편씩 이 순서대로 함께 공부해요. 영상 하나에 짧은 대화가 여러 개 들어 있어요. 모임 날짜는 사정에 따라 바뀔 수 있어요.",
- "stages": [
-  {
-   "title": "1단계 · 인사와 자기소개",
-   "weeks": [
+  "title": "시즌 2 · 주제로 이야기하는 중국어 (HSK 3급 이상)",
+  "source": "Chinese Daily Podcast (YouTube) · HSK 3급 이상 46편",
+  "sourceUrl": "https://www.youtube.com/@ChineseDailyPodcast",
+  "playlist": "https://www.youtube.com/@ChineseDailyPodcast/videos",
+  "playlistLabel": "▶ Chinese Daily Podcast 채널 전체 보기",
+  "start": "2026-12-28",
+  "note": "매주 월요일 오후 7시부터 2시간, 한 편씩 주제별 8단원을 차례로 듣고 함께 이야기해요. 명절이 있는 주에는 그 명절 이야기를 하는 특집 편을 넣었어요. 레벨은 채널 표기를 따랐고, '추정'은 채널에 레벨 표기가 없어 내용으로 짐작한 거예요. 모임 날짜는 사정에 따라 바뀔 수 있어요.",
+  "stages": [
     {
-     "week": 1,
-     "youtube": "T3E9ANKg88I",
-     "emoji": "👋",
-     "title": "인사하기",
-     "duration": "15:08"
+      "title": "① 먹고 마시는 중국",
+      "weeks": [
+        {
+          "week": 1,
+          "date": "2026-12-28",
+          "youtube": "qAbVNWgPRJE",
+          "emoji": "🍜",
+          "title": "중국 식당에서 자신 있게 주문하기",
+          "duration": "14:49",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 2,
+          "date": "2027-01-04",
+          "youtube": "tQKsIFE-Y0g",
+          "emoji": "🥢",
+          "title": "중국 식탁 예절 — 흔한 실수 피하기",
+          "duration": "16:19",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 3,
+          "date": "2027-01-11",
+          "youtube": "ShLuafrl4BU",
+          "emoji": "🌶️",
+          "title": "중국 8대 요리 — 기후와 지리가 만든 맛",
+          "duration": "17:04",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 4,
+          "date": "2027-01-18",
+          "youtube": "U2BFzltZWSo",
+          "emoji": "🍢",
+          "title": "深夜烧烤 — 밤거리 꼬치 문화",
+          "duration": "15:18",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 5,
+          "date": "2027-01-25",
+          "youtube": "QcoJ4jS2slc",
+          "emoji": "🗓️",
+          "title": "명절 특집 · 중국 젊은이들은 아직도 음력을 쓸까?",
+          "duration": "12:33",
+          "level": "HSK 3–5",
+          "tip": "춘절 준비"
+        },
+        {
+          "week": 6,
+          "date": "2027-02-01",
+          "youtube": "kVsxl4gbPrw",
+          "emoji": "🧧",
+          "title": "명절 특집 · 춘절이 중요한 진짜 이유",
+          "duration": "15:47",
+          "level": "HSK 3–4",
+          "tip": "춘절 2/6"
+        },
+        {
+          "week": 7,
+          "date": "2027-02-08",
+          "youtube": "to9iLQPVJno",
+          "emoji": "🧋",
+          "title": "중국 젊은이들은 왜 버블티를 좋아할까?",
+          "duration": "15:58",
+          "level": "HSK 3–5",
+          "tip": "HSK 3–5"
+        },
+        {
+          "week": 8,
+          "date": "2027-02-15",
+          "youtube": "MJTAYI52T3w",
+          "emoji": "🏮",
+          "title": "명절 특집 · 원소절(정월대보름)이란?",
+          "duration": "15:12",
+          "level": "HSK 3",
+          "tip": "원소절 2/20"
+        }
+      ]
     },
     {
-     "week": 2,
-     "youtube": "IkMpnixoiNI",
-     "emoji": "🙋",
-     "title": "자기소개",
-     "duration": "16:34"
+      "title": "② 몸과 마음의 양생",
+      "weeks": [
+        {
+          "week": 9,
+          "date": "2027-02-22",
+          "youtube": "0KnmTAOMl9E",
+          "emoji": "🍳",
+          "title": "하루 종일 활기찬 비결 — 아침 식사",
+          "duration": "17:54",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 10,
+          "date": "2027-03-01",
+          "youtube": "nhc2fTDBq4o",
+          "emoji": "🍵",
+          "title": "적게 먹어야 장수한다 — 옛 양생의 지혜",
+          "duration": "13:58",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 11,
+          "date": "2027-03-08",
+          "youtube": "dO63hKal_Gk",
+          "emoji": "🌬️",
+          "title": "중국 문화 속 气(기)의 비밀",
+          "duration": "17:41",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 12,
+          "date": "2027-03-15",
+          "youtube": "1zv-ivTpPjE",
+          "emoji": "☯️",
+          "title": "늘 피곤하다면? 음양(阴阳)의 균형",
+          "duration": "14:05",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 13,
+          "date": "2027-03-22",
+          "youtube": "gaNfE8BTI_U",
+          "emoji": "😴",
+          "title": "为什么越睡越累？ 진정한 휴식",
+          "duration": "16:49",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        }
+      ]
     },
     {
-     "week": 3,
-     "youtube": "W3HSnXRgoS0",
-     "emoji": "💬",
-     "title": "짧은 생활 대화 10개 ①",
-     "duration": "14:16"
+      "title": "③ 중국인의 속마음 읽기",
+      "weeks": [
+        {
+          "week": 14,
+          "date": "2027-03-29",
+          "youtube": "9joCykBpl3I",
+          "emoji": "🙊",
+          "title": "客套话 — 중국인의 빈말과 예의",
+          "duration": "15:14",
+          "level": "HSK 3–4 (추정)",
+          "tip": "HSK 3–4 (추정)"
+        },
+        {
+          "week": 15,
+          "date": "2027-04-05",
+          "youtube": "IwGR-KzTKmY",
+          "emoji": "🎭",
+          "title": "面子(체면) 문화 완벽 가이드",
+          "duration": "17:39",
+          "level": "HSK 3–4 (추정)",
+          "tip": "HSK 3–4 (추정)"
+        },
+        {
+          "week": 16,
+          "date": "2027-04-12",
+          "youtube": "ikuM3nphvs4",
+          "emoji": "🔮",
+          "title": "중국의 흔한 미신과 금기",
+          "duration": "15:54",
+          "level": "HSK 3–4 (추정)",
+          "tip": "HSK 3–4 (추정)"
+        },
+        {
+          "week": 17,
+          "date": "2027-04-19",
+          "youtube": "blhXLUSUZTk",
+          "emoji": "💒",
+          "title": "중국 결혼식에 갈 때 주의할 점",
+          "duration": "12:34",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 18,
+          "date": "2027-04-26",
+          "youtube": "cDx55cTKPUs",
+          "emoji": "🏖️",
+          "title": "명절 특집 · 중국인의 노동절 연휴",
+          "duration": "16:33",
+          "level": "HSK 3–4",
+          "tip": "노동절 5/1"
+        },
+        {
+          "week": 19,
+          "date": "2027-05-03",
+          "youtube": "3PaJCEUH7yg",
+          "emoji": "🍻",
+          "title": "年会 — 회식 자리 배치·건배·술 거절하기",
+          "duration": "17:21",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        }
+      ]
     },
     {
-     "week": 4,
-     "youtube": "36wqXkdXL5k",
-     "emoji": "💬",
-     "title": "짧은 생활 대화 10개 ②",
-     "duration": "15:24"
+      "title": "④ 세대와 가족, 청년의 선택",
+      "weeks": [
+        {
+          "week": 20,
+          "date": "2027-05-10",
+          "youtube": "MZbnUUWtZv4",
+          "emoji": "🌱",
+          "title": "나 정말 변했을까? 어른이 되어 가는 순간들",
+          "duration": "19:59",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 21,
+          "date": "2027-05-17",
+          "youtube": "468fViDwrlE",
+          "emoji": "👪",
+          "title": "효도일까, 맹종일까? — 가족의 압박",
+          "duration": "16:35",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 22,
+          "date": "2027-05-24",
+          "youtube": "vhsPRlbzaac",
+          "emoji": "🛌",
+          "title": "탕핑(躺平)은 포기일까, 새로운 각성일까?",
+          "duration": "12:47",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 23,
+          "date": "2027-05-31",
+          "youtube": "IKk8YoY4Wl8",
+          "emoji": "🏡",
+          "title": "청년들은 왜 시골 슬로우 라이프에 열광할까?",
+          "duration": "17:04",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 24,
+          "date": "2027-06-07",
+          "youtube": "4KGh4HNyMJ8",
+          "emoji": "🐉",
+          "title": "명절 특집 · 단오절의 역사와 풍습",
+          "duration": "15:35",
+          "level": "HSK 3–4",
+          "tip": "단오 6/9"
+        },
+        {
+          "week": 25,
+          "date": "2027-06-14",
+          "youtube": "I_F3zDPap6o",
+          "emoji": "💍",
+          "title": "세대 차이와 결혼 압박(代沟与催婚)",
+          "duration": "17:05",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        }
+      ]
     },
     {
-     "week": 5,
-     "youtube": "g3RnXf-aleI",
-     "emoji": "👨‍👩‍👧",
-     "title": "가족 이야기",
-     "duration": "14:35"
+      "title": "⑤ 디지털 시대의 삶",
+      "weeks": [
+        {
+          "week": 26,
+          "date": "2027-06-21",
+          "youtube": "y5tLbhBE3hU",
+          "emoji": "🛒",
+          "title": "온라인 쇼핑 vs 오프라인 쇼핑",
+          "duration": "14:24",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 27,
+          "date": "2027-06-28",
+          "youtube": "Q1FO6dr5T_Y",
+          "emoji": "📱",
+          "title": "소셜 미디어와 현대인의 삶",
+          "duration": "14:51",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 28,
+          "date": "2027-07-05",
+          "youtube": "z2YGfpZXPMk",
+          "emoji": "🎞️",
+          "title": "왜 집중이 안 될까? 숏폼 중독",
+          "duration": "14:23",
+          "level": "HSK 3–5",
+          "tip": "HSK 3–5"
+        },
+        {
+          "week": 29,
+          "date": "2027-07-12",
+          "youtube": "1rqdsL7RE6E",
+          "emoji": "🔀",
+          "title": "멀티태스킹의 함정 — 多任务 vs 单任务",
+          "duration": "16:12",
+          "level": "HSK 3–5",
+          "tip": "HSK 3–5"
+        },
+        {
+          "week": 30,
+          "date": "2027-07-19",
+          "youtube": "-zp8Hi-xONI",
+          "emoji": "🚄",
+          "title": "중국의 새로운 4대 발명품",
+          "duration": "23:04",
+          "level": "HSK 5",
+          "tip": "HSK 5"
+        }
+      ]
     },
     {
-     "week": 6,
-     "youtube": "-z6oa05FAII",
-     "emoji": "💼",
-     "title": "직업 소개",
-     "duration": "18:30"
+      "title": "⑥ 관계 — 친구, 말, 가치관",
+      "weeks": [
+        {
+          "week": 31,
+          "date": "2027-07-26",
+          "youtube": "MRwLE_3LmmM",
+          "emoji": "🤝",
+          "title": "네 친구가 곧 네 미래 — 近朱者赤",
+          "duration": "15:41",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 32,
+          "date": "2027-08-02",
+          "youtube": "RkXQm-g65L0",
+          "emoji": "🌌",
+          "title": "명절 특집 · 칠석 로맨스와 신조어",
+          "duration": "19:58",
+          "level": "HSK 3–4 (추정)",
+          "tip": "칠석 8/8"
+        },
+        {
+          "week": 33,
+          "date": "2027-08-09",
+          "youtube": "ukBxnyM07F0",
+          "emoji": "⚖️",
+          "title": "논쟁에서 이길까, 관계를 지킬까?",
+          "duration": "16:28",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 34,
+          "date": "2027-08-16",
+          "youtube": "KtbmTlU9d3M",
+          "emoji": "🥂",
+          "title": "酒逢知己千杯少 — 진정한 친구와 술 한잔",
+          "duration": "13:27",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 35,
+          "date": "2027-08-23",
+          "youtube": "DlhLSgjwfVU",
+          "emoji": "💬",
+          "title": "众口铄金 — 말의 힘과 사이버 폭력",
+          "duration": "15:53",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 36,
+          "date": "2027-08-30",
+          "youtube": "rQRUXjFpjvE",
+          "emoji": "👓",
+          "title": "三观 — 왜 우리는 말이 안 통할까?",
+          "duration": "14:53",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        }
+      ]
     },
     {
-     "week": 7,
-     "youtube": "P2XRipIInVw",
-     "emoji": "❤️",
-     "title": "좋아하는 것과 싫어하는 것",
-     "duration": "27:20"
+      "title": "⑦ 일과 성장",
+      "weeks": [
+        {
+          "week": 37,
+          "date": "2027-09-06",
+          "youtube": "k9KCJsU0DKU",
+          "emoji": "👔",
+          "title": "중국어 면접 완벽 준비",
+          "duration": "21:36",
+          "level": "HSK 3–5",
+          "tip": "HSK 3–5"
+        },
+        {
+          "week": 38,
+          "date": "2027-09-13",
+          "youtube": "XCMuBEthVxg",
+          "emoji": "⏰",
+          "title": "방법 찾기 vs 핑계 대기 — 미루기 습관",
+          "duration": "18:37",
+          "level": "HSK 3–4",
+          "tip": "HSK 3–4"
+        },
+        {
+          "week": 39,
+          "date": "2027-09-20",
+          "youtube": "rHyuQctiDZM",
+          "emoji": "🧭",
+          "title": "노력보다 선택이 중요한 이유",
+          "duration": "21:21",
+          "level": "HSK 3–4 (추정)",
+          "tip": "HSK 3–4 (추정)"
+        },
+        {
+          "week": 40,
+          "date": "2027-09-27",
+          "youtube": "rTOwIJeG7sM",
+          "emoji": "🚀",
+          "title": "완벽한 타이밍을 기다리지 마세요",
+          "duration": "23:38",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 41,
+          "date": "2027-10-04",
+          "youtube": "uFvhaBxrs7k",
+          "emoji": "📈",
+          "title": "마태효과(马太效应)로 정체기 돌파하기",
+          "duration": "18:11",
+          "level": "HSK 3–5",
+          "tip": "HSK 3–5"
+        }
+      ]
     },
     {
-     "week": 8,
-     "youtube": "FadTdqLwxDc",
-     "emoji": "🎨",
-     "title": "취미와 여가",
-     "duration": "26:17"
+      "title": "⑧ 인생의 지혜 — 성어와 고전",
+      "weeks": [
+        {
+          "week": 42,
+          "date": "2027-10-11",
+          "youtube": "cDwz6q9x9Dg",
+          "emoji": "🔗",
+          "title": "모든 만남에는 이유가 있다 (인생의 법칙 1)",
+          "duration": "18:17",
+          "level": "HSK 4",
+          "tip": "HSK 4"
+        },
+        {
+          "week": 43,
+          "date": "2027-10-18",
+          "youtube": "mw4GahbLciQ",
+          "emoji": "🧩",
+          "title": "모든 일엔 이유가 있다 (인생의 법칙 2)",
+          "duration": "18:39",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 44,
+          "date": "2027-10-25",
+          "youtube": "diIpII_ceQo",
+          "emoji": "💧",
+          "title": "水到渠成 — 모든 일에는 때가 있다 (인생의 법칙 3)",
+          "duration": "13:05",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 45,
+          "date": "2027-11-01",
+          "youtube": "d0Ixh4Wlby4",
+          "emoji": "🐎",
+          "title": "塞翁失马 — 말을 잃은 것이 행운?",
+          "duration": "20:02",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        },
+        {
+          "week": 46,
+          "date": "2027-11-08",
+          "youtube": "GnTfG-xJ8Xg",
+          "emoji": "⛰️",
+          "title": "고생 끝에 낙 — 쉬운 선택이 힘든 삶을 만든다",
+          "duration": "16:03",
+          "level": "HSK 4–5",
+          "tip": "HSK 4–5"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "2단계 · 일상 생활",
-   "weeks": [
-    {
-     "week": 9,
-     "youtube": "wXMWRJ7ppyI",
-     "emoji": "🏠",
-     "title": "집과 가족",
-     "duration": "30:27"
-    },
-    {
-     "week": 10,
-     "youtube": "u5IxvI_vLgM",
-     "emoji": "🌅",
-     "title": "중국의 일상",
-     "duration": "22:09"
-    },
-    {
-     "week": 11,
-     "youtube": "eKyE5UeYUuA",
-     "emoji": "📅",
-     "title": "주말 계획 세우기",
-     "duration": "22:18"
-    },
-    {
-     "week": 12,
-     "youtube": "QclIREx8qUA",
-     "emoji": "☕",
-     "title": "자유 시간 이야기",
-     "duration": "26:26"
-    },
-    {
-     "week": 13,
-     "youtube": "QITnKgS9MNQ",
-     "emoji": "🗣️",
-     "title": "일상 중국어 대화",
-     "duration": "20:04"
-    },
-    {
-     "week": 14,
-     "youtube": "UV9E3Lsfc2A",
-     "emoji": "📝",
-     "title": "HSK 1~2 대화 연습",
-     "duration": "24:10"
-    },
-    {
-     "week": 15,
-     "youtube": "-zUVfVm2wwI",
-     "emoji": "📚",
-     "title": "중국어 공부 이야기",
-     "duration": "36:42"
-    }
-   ]
-  },
-  {
-   "title": "3단계 · 음식과 쇼핑",
-   "weeks": [
-    {
-     "week": 16,
-     "youtube": "4_46L3ZUmjo",
-     "emoji": "🧋",
-     "title": "음료·간식 사기",
-     "duration": "37:07"
-    },
-    {
-     "week": 17,
-     "youtube": "6f3R7mgdJIU",
-     "emoji": "🍜",
-     "title": "음식 주문하기",
-     "duration": "28:36"
-    },
-    {
-     "week": 18,
-     "youtube": "-GTN-PDATKI",
-     "emoji": "🥟",
-     "title": "길거리 음식",
-     "duration": "34:26"
-    },
-    {
-     "week": 19,
-     "youtube": "lwWR07b1WpE",
-     "emoji": "🛒",
-     "title": "장보기",
-     "duration": "23:01"
-    },
-    {
-     "week": 20,
-     "youtube": "Fym3l08fNMU",
-     "emoji": "🛍️",
-     "title": "쇼핑과 서비스",
-     "duration": "28:30"
-    },
-    {
-     "week": 21,
-     "youtube": "z8fYuFH9Y7k",
-     "emoji": "💳",
-     "title": "쇼핑으로 배우는 중국어",
-     "duration": "34:25"
-    },
-    {
-     "week": 22,
-     "youtube": "u4cFciRIXKA",
-     "emoji": "🍔",
-     "title": "서양 음식 이야기 (HSK 2)",
-     "duration": "36:06"
-    }
-   ]
-  },
-  {
-   "title": "4단계 · 길과 교통",
-   "weeks": [
-    {
-     "week": 23,
-     "youtube": "YugTEoyWtoU",
-     "emoji": "🧭",
-     "title": "길 묻기",
-     "duration": "26:21"
-    },
-    {
-     "week": 24,
-     "youtube": "_vrYDiHoqyY",
-     "emoji": "🚶",
-     "title": "길 위에서",
-     "duration": "16:53"
-    },
-    {
-     "week": 25,
-     "youtube": "1Pg1xwRyl7U",
-     "emoji": "🚌",
-     "title": "버스 타기",
-     "duration": "20:33"
-    },
-    {
-     "week": 26,
-     "youtube": "IEFPcSfGL7Q",
-     "emoji": "🚇",
-     "title": "대중교통",
-     "duration": "30:28"
-    },
-    {
-     "week": 27,
-     "youtube": "FRKZf6VvwJE",
-     "emoji": "🎫",
-     "title": "교통 티켓",
-     "duration": "약 20분"
-    },
-    {
-     "week": 28,
-     "youtube": "TJNw_u9Snic",
-     "emoji": "🚕",
-     "title": "택시 타기",
-     "duration": "27:15"
-    },
-    {
-     "week": 29,
-     "youtube": "Q3A8SnsCU5o",
-     "emoji": "🧳",
-     "title": "여행 대화 15개",
-     "duration": "30:28"
-    }
-   ]
-  },
-  {
-   "title": "5단계 · 실전 상황",
-   "weeks": [
-    {
-     "week": 30,
-     "youtube": "Sk6UCH9yxpI",
-     "emoji": "🍽️",
-     "title": "음식·서비스 주문",
-     "duration": "32:29"
-    },
-    {
-     "week": 31,
-     "youtube": "hZM05y1AUBQ",
-     "emoji": "🆘",
-     "title": "도움 요청하기",
-     "duration": "30:41"
-    },
-    {
-     "week": 32,
-     "youtube": "hZ8-gPv5OBk",
-     "emoji": "🏨",
-     "title": "중국에서 살아남기: 호텔·택시·지하철",
-     "duration": "30:25"
-    },
-    {
-     "week": 33,
-     "youtube": "RDgEsCDtEiY",
-     "emoji": "✈️",
-     "title": "공항에서 야시장까지",
-     "duration": "24:48"
-    },
-    {
-     "week": 34,
-     "youtube": "Khb_4WyGncU",
-     "emoji": "😤",
-     "title": "식당에서 항의하기",
-     "duration": "24:28"
-    },
-    {
-     "week": 35,
-     "youtube": "-IqdfPZpQvo",
-     "emoji": "⚡",
-     "title": "갈등과 다툼",
-     "duration": "27:21"
-    },
-    {
-     "week": 36,
-     "youtube": "3FwnU94RnUM",
-     "emoji": "🏙️",
-     "title": "중국의 실제 일상",
-     "duration": "31:33"
-    },
-    {
-     "week": 37,
-     "youtube": "z9DY9l2dDzY",
-     "emoji": "💬",
-     "title": "일상 대화 8개",
-     "duration": "27:17"
-    }
-   ]
-  },
-  {
-   "title": "6단계 · 생각과 사회생활, 마무리",
-   "weeks": [
-    {
-     "week": 38,
-     "youtube": "S0FStImyJDo",
-     "emoji": "💞",
-     "title": "가족·사랑·관계",
-     "duration": "31:23"
-    },
-    {
-     "week": 39,
-     "youtube": "NGmDkgicL3E",
-     "emoji": "✏️",
-     "title": "시험 이야기",
-     "duration": "30:11"
-    },
-    {
-     "week": 40,
-     "youtube": "DSfsrUTHReE",
-     "emoji": "🏢",
-     "title": "사무실에서",
-     "duration": "17:08"
-    },
-    {
-     "week": 41,
-     "youtube": "N4YCnUN6_ew",
-     "emoji": "🤝",
-     "title": "면접",
-     "duration": "17:42"
-    },
-    {
-     "week": 42,
-     "youtube": "4VqXfkbJTXI",
-     "emoji": "🌾",
-     "title": "도시 vs 시골 (HSK 2)",
-     "duration": "43:07"
-    },
-    {
-     "week": 43,
-     "youtube": "LoO_4wu3SCo",
-     "emoji": "🏮",
-     "title": "중국 문화 대화",
-     "duration": "28:42"
-    },
-    {
-     "week": 44,
-     "youtube": "bJ8kpLwP6BM",
-     "emoji": "🎯",
-     "title": "취미 묻기",
-     "duration": "43:30"
-    },
-    {
-     "week": 45,
-     "youtube": "lSgfJEh6JWw",
-     "emoji": "💬",
-     "title": "실생활 대화 12개",
-     "duration": "29:58"
-    },
-    {
-     "week": 46,
-     "youtube": "cbdagnzfu6k",
-     "emoji": "⚽",
-     "title": "월드컵 대화",
-     "duration": "59:15"
-    }
-   ]
-  }
- ]
+  ]
 }
