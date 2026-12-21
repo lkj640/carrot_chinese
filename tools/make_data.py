@@ -7,14 +7,14 @@ lines.py
        ("A", 시각(초), "汉字", "병음", "한국어"), ...]
   화자: A·B = 대화 인물, N = 장면 제목·안내, V = 핵심 단어
 vocab.py
-  VOCAB = [("묶음 제목", [("汉字", "병음", "뜻"), ...]), ...]
+  VOCAB = [("묶음 제목", [("汉字", "병음", "한국어 뜻", "중국어 풀이(선택)"), ...]), ...]
 study.json (선택) — 모임 페이지의 📘 정리 · ✏️ 퀴즈 탭과 소개글
   {"summary": "...", "grammar": [{"title", "lead", "examples": [["汉字", "병음", "한국어"], ...], "tip"}],
    "phrases": [["汉字", "병음", "한국어"], ...], "quiz": [{"q", "options", "answer", "explain"}]}
 """
 import json, os, sys
 
-DEFAULT_WHO = {"A": "A", "B": "B", "N": "📢", "V": "단어"}
+DEFAULT_WHO = {"A": "A", "B": "B", "N": "📢", "V": "生词"}
 
 if __name__ == "__main__":
     src, out = sys.argv[1:3]

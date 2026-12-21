@@ -1,21 +1,21 @@
 {
-  "title": "시즌 2 · 주제로 이야기하는 중국어 (HSK 3급 이상)",
-  "source": "Chinese Daily Podcast (YouTube) · HSK 3급 이상 40편",
+  "title": "第2季 · 用中文聊话题（HSK 3级以上）",
+  "source": "Chinese Daily Podcast（YouTube）· HSK 3级以上 40 集",
   "sourceUrl": "https://www.youtube.com/@ChineseDailyPodcast",
   "playlist": "https://www.youtube.com/@ChineseDailyPodcast/videos",
-  "playlistLabel": "▶ Chinese Daily Podcast 채널 전체 보기",
+  "playlistLabel": "▶ 查看 Chinese Daily Podcast 全部视频",
   "start": "2026-12-28",
-  "note": "매주 월요일 오후 7시부터 2시간, 한 편씩 듣고 함께 이야기해요. 누구나 자기 경험으로 이야기할 수 있는 일상·삶의 주제 40편을 7단원으로 묶었어요. 레벨은 채널 표기를 따랐고, '추정'은 채널에 레벨 표기가 없어 내용으로 짐작한 거예요. 모임 날짜는 사정에 따라 바뀔 수 있어요.",
+  "note": "每周一晚上7点开始，用两个小时听一集、聊一集。我们选了 40 个人人都能结合自己经历来聊的日常话题，分成 7 个单元。级别以频道标注为准；写着“估计”的，是频道没有标注、我们根据内容判断的。聚会日期可能会根据情况调整。",
   "stages": [
     {
-      "title": "① 디지털 시대의 일상",
+      "title": "① 数字时代的日常",
       "weeks": [
         {
           "week": 1,
           "date": "2026-12-28",
           "youtube": "y5tLbhBE3hU",
           "emoji": "🛒",
-          "title": "온라인 쇼핑 vs 오프라인 쇼핑 — 당신은 어느 쪽?",
+          "title": "网上购物还是去商店？你会怎么选？",
           "duration": "14:24",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -25,7 +25,7 @@
           "date": "2027-01-04",
           "youtube": "Q1FO6dr5T_Y",
           "emoji": "📱",
-          "title": "소셜 미디어는 좋은 걸까, 나쁜 걸까?",
+          "title": "社交媒体是好还是坏？",
           "duration": "14:51",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -35,7 +35,7 @@
           "date": "2027-01-11",
           "youtube": "z2YGfpZXPMk",
           "emoji": "🎞️",
-          "title": "왜 집중이 안 될까? 숏폼 중독",
+          "title": "为什么总是不能专心？短视频上瘾",
           "duration": "14:23",
           "level": "HSK 3–5",
           "tip": "HSK 3–5"
@@ -45,7 +45,7 @@
           "date": "2027-01-18",
           "youtube": "1rqdsL7RE6E",
           "emoji": "🔀",
-          "title": "멀티태스킹의 함정 — 多任务 vs 单任务",
+          "title": "多任务的陷阱——多任务 vs 单任务",
           "duration": "16:12",
           "level": "HSK 3–5",
           "tip": "HSK 3–5"
@@ -55,7 +55,7 @@
           "date": "2027-01-25",
           "youtube": "xdULRJN_RZM",
           "emoji": "🪑",
-          "title": "혼자 있는 시간의 비밀스러운 힘",
+          "title": "独处的神秘力量",
           "duration": "11:07",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -63,14 +63,14 @@
       ]
     },
     {
-      "title": "② 몸과 쉼",
+      "title": "② 身体与休息",
       "weeks": [
         {
           "week": 6,
           "date": "2027-02-01",
           "youtube": "0KnmTAOMl9E",
           "emoji": "🍳",
-          "title": "하루 종일 활기찬 비결 — 아침 식사",
+          "title": "一整天精力充沛的秘诀——早餐",
           "duration": "17:54",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -80,7 +80,7 @@
           "date": "2027-02-08",
           "youtube": "wZDej3Logc4",
           "emoji": "🥢",
-          "title": "천천히 먹자! 식사 속도와 건강",
+          "title": "慢慢吃！吃饭速度与健康",
           "duration": "14:28",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -90,7 +90,7 @@
           "date": "2027-02-15",
           "youtube": "gaNfE8BTI_U",
           "emoji": "😴",
-          "title": "왜 잘수록 더 피곤할까? 진정한 휴식",
+          "title": "为什么越睡越累？什么是真正的休息",
           "duration": "16:49",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -100,7 +100,7 @@
           "date": "2027-02-22",
           "youtube": "JUM04yRkIS0",
           "emoji": "🌙",
-          "title": "꿀잠과 스트레스 해소 — 房宽万间，卧榻三尺",
+          "title": "好睡眠与缓解压力——房宽万间，卧榻三尺",
           "duration": "15:09",
           "level": "HSK 3–5",
           "tip": "HSK 3–5"
@@ -110,7 +110,7 @@
           "date": "2027-03-01",
           "youtube": "uRzkyLtEFcQ",
           "emoji": "🔋",
-          "title": "진정한 만족(知足)이란? 번아웃에서 벗어나기",
+          "title": "什么是真正的知足？走出职业倦怠",
           "duration": "14:17",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -118,24 +118,24 @@
       ]
     },
     {
-      "title": "③ 삶의 속도와 단순한 삶",
+      "title": "③ 生活节奏与简单生活",
       "weeks": [
         {
           "week": 11,
           "date": "2027-03-08",
           "youtube": "ZNUbLhGqwwg",
           "emoji": "🔁",
-          "title": "반복되는 일상에서 벗어나기 — 지금에 충실하기",
+          "title": "走出重复的日常——活在当下",
           "duration": "10:45",
-          "level": "HSK 3–4 (추정)",
-          "tip": "HSK 3–4 (추정)"
+          "level": "HSK 3–4 （估计）",
+          "tip": "HSK 3–4 （估计）"
         },
         {
           "week": 12,
           "date": "2027-03-15",
           "youtube": "axmAzYilZKA",
           "emoji": "🐢",
-          "title": "빠른 삶 vs 느린 삶",
+          "title": "快生活 vs 慢生活",
           "duration": "19:34",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -145,7 +145,7 @@
           "date": "2027-03-22",
           "youtube": "IKk8YoY4Wl8",
           "emoji": "🏡",
-          "title": "도시를 떠나 시골로? 슬로우 라이프",
+          "title": "离开城市去乡下？慢生活",
           "duration": "17:04",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -155,7 +155,7 @@
           "date": "2027-03-29",
           "youtube": "_oeqqZRVfG8",
           "emoji": "📦",
-          "title": "단샤리(断舍离)로 생활 바꾸기",
+          "title": "用断舍离改变生活",
           "duration": "18:02",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -165,7 +165,7 @@
           "date": "2027-04-05",
           "youtube": "vhsPRlbzaac",
           "emoji": "🛌",
-          "title": "탕핑(躺平) — 포기일까, 새로운 각성일까?",
+          "title": "躺平——是放弃，还是新的觉醒？",
           "duration": "12:47",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -173,14 +173,14 @@
       ]
     },
     {
-      "title": "④ 어른이 된다는 것 — 나와 가족",
+      "title": "④ 长大成人——我和家人",
       "weeks": [
         {
           "week": 16,
           "date": "2027-04-12",
           "youtube": "MZbnUUWtZv4",
           "emoji": "🌱",
-          "title": "나 정말 변했을까? 어른이 되어 가는 순간들",
+          "title": "我真的变了吗？长大成人的那些瞬间",
           "duration": "19:59",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -190,7 +190,7 @@
           "date": "2027-04-19",
           "youtube": "468fViDwrlE",
           "emoji": "👪",
-          "title": "효도일까, 맹종일까? — 부모의 기대와 나의 선택",
+          "title": "是孝顺，还是盲从？父母的期待与我的选择",
           "duration": "16:35",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -200,7 +200,7 @@
           "date": "2027-04-26",
           "youtube": "I_F3zDPap6o",
           "emoji": "💍",
-          "title": "세대 차이와 결혼 압박",
+          "title": "代沟与催婚",
           "duration": "17:05",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -208,14 +208,14 @@
       ]
     },
     {
-      "title": "⑤ 관계 — 친구, 말, 가치관",
+      "title": "⑤ 人际关系——朋友、语言、三观",
       "weeks": [
         {
           "week": 19,
           "date": "2027-05-03",
           "youtube": "MRwLE_3LmmM",
           "emoji": "🤝",
-          "title": "네 친구가 곧 네 미래",
+          "title": "你的朋友，就是你的未来",
           "duration": "15:41",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -225,7 +225,7 @@
           "date": "2027-05-10",
           "youtube": "ukBxnyM07F0",
           "emoji": "⚖️",
-          "title": "논쟁에서 이길까, 관계를 지킬까?",
+          "title": "要赢得争论，还是要保住关系？",
           "duration": "16:28",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -235,17 +235,17 @@
           "date": "2027-05-17",
           "youtube": "HsSxcmLyqx4",
           "emoji": "🤫",
-          "title": "말을 아낄수록 운이 좋아진다? 침묵의 힘",
+          "title": "话越少，运气越好？沉默的力量",
           "duration": "18:23",
-          "level": "HSK 3–4 (추정)",
-          "tip": "HSK 3–4 (추정)"
+          "level": "HSK 3–4 （估计）",
+          "tip": "HSK 3–4 （估计）"
         },
         {
           "week": 22,
           "date": "2027-05-24",
           "youtube": "KtbmTlU9d3M",
           "emoji": "🥂",
-          "title": "진정한 친구와 술 한잔 — 酒逢知己千杯少",
+          "title": "真正的朋友与一杯酒——酒逢知己千杯少",
           "duration": "13:27",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -255,7 +255,7 @@
           "date": "2027-05-31",
           "youtube": "DlhLSgjwfVU",
           "emoji": "💬",
-          "title": "말의 힘과 사이버 폭력 — 众口铄金",
+          "title": "语言的力量与网络暴力——众口铄金",
           "duration": "15:53",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -265,7 +265,7 @@
           "date": "2027-06-07",
           "youtube": "rQRUXjFpjvE",
           "emoji": "👓",
-          "title": "왜 우리는 말이 안 통할까? 三观(가치관)",
+          "title": "为什么我们聊不到一起？谈谈三观",
           "duration": "14:53",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -273,14 +273,14 @@
       ]
     },
     {
-      "title": "⑥ 일과 성장",
+      "title": "⑥ 工作与成长",
       "weeks": [
         {
           "week": 25,
           "date": "2027-06-14",
           "youtube": "k9KCJsU0DKU",
           "emoji": "👔",
-          "title": "면접 잘 보는 법",
+          "title": "怎样在面试中好好表现",
           "duration": "21:36",
           "level": "HSK 3–5",
           "tip": "HSK 3–5"
@@ -290,7 +290,7 @@
           "date": "2027-06-21",
           "youtube": "XCMuBEthVxg",
           "emoji": "⏰",
-          "title": "방법 찾기 vs 핑계 대기 — 미루기 습관",
+          "title": "找方法 vs 找借口——拖延的习惯",
           "duration": "18:37",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -300,17 +300,17 @@
           "date": "2027-06-28",
           "youtube": "rHyuQctiDZM",
           "emoji": "🧭",
-          "title": "노력보다 선택이 중요한 이유",
+          "title": "为什么选择比努力更重要",
           "duration": "21:21",
-          "level": "HSK 3–4 (추정)",
-          "tip": "HSK 3–4 (추정)"
+          "level": "HSK 3–4 （估计）",
+          "tip": "HSK 3–4 （估计）"
         },
         {
           "week": 28,
           "date": "2027-07-05",
           "youtube": "SG-DrJMd3Pc",
           "emoji": "🍀",
-          "title": "성공의 비결은 운일까, 노력일까?",
+          "title": "成功靠运气，还是靠努力？",
           "duration": "16:38",
           "level": "HSK 3–4",
           "tip": "HSK 3–4"
@@ -320,7 +320,7 @@
           "date": "2027-07-12",
           "youtube": "rTOwIJeG7sM",
           "emoji": "🚀",
-          "title": "완벽한 타이밍을 기다리지 마세요",
+          "title": "不要等待完美的时机",
           "duration": "23:38",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -330,7 +330,7 @@
           "date": "2027-07-19",
           "youtube": "UKUY_0HSRE8",
           "emoji": "🧗",
-          "title": "꾸준히 할수록 포기하고 싶은 이유 — 슬럼프 극복",
+          "title": "为什么越坚持越想放弃？走出低谷",
           "duration": "16:44",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -340,7 +340,7 @@
           "date": "2027-07-26",
           "youtube": "uFvhaBxrs7k",
           "emoji": "📈",
-          "title": "마태효과로 정체기 돌파하기",
+          "title": "用马太效应突破瓶颈期",
           "duration": "18:11",
           "level": "HSK 3–5",
           "tip": "HSK 3–5"
@@ -348,14 +348,14 @@
       ]
     },
     {
-      "title": "⑦ 행복과 인생의 지혜",
+      "title": "⑦ 幸福与人生智慧",
       "weeks": [
         {
           "week": 32,
           "date": "2027-08-02",
           "youtube": "pRNHDkGbgGE",
           "emoji": "☀️",
-          "title": "불안에서 행복으로 — 소확행 찾기",
+          "title": "从焦虑到幸福——寻找小确幸",
           "duration": "19:59",
           "level": "HSK 3+",
           "tip": "HSK 3+"
@@ -365,7 +365,7 @@
           "date": "2027-08-09",
           "youtube": "0WsXRQFkY4s",
           "emoji": "😊",
-          "title": "행복에 관한 이야기",
+          "title": "关于幸福的故事",
           "duration": "16:58",
           "level": "HSK 3+",
           "tip": "HSK 3+"
@@ -375,7 +375,7 @@
           "date": "2027-08-16",
           "youtube": "GlB6jmjjem8",
           "emoji": "🌾",
-          "title": "인생이 화려하지 않다면 어떡하죠?",
+          "title": "人生平平淡淡，怎么办？",
           "duration": "10:59",
           "level": "HSK 3+",
           "tip": "HSK 3+"
@@ -385,17 +385,17 @@
           "date": "2027-08-23",
           "youtube": "Vpt3C2LEuSY",
           "emoji": "🌫️",
-          "title": "미래가 불확실할 때",
+          "title": "当未来不确定的时候",
           "duration": "12:49",
-          "level": "HSK 3–4 (추정)",
-          "tip": "HSK 3–4 (추정)"
+          "level": "HSK 3–4 （估计）",
+          "tip": "HSK 3–4 （估计）"
         },
         {
           "week": 36,
           "date": "2027-08-30",
           "youtube": "cDwz6q9x9Dg",
           "emoji": "🔗",
-          "title": "모든 만남에는 이유가 있다 (인생의 법칙 1)",
+          "title": "每一次相遇都有原因（人生法则 1）",
           "duration": "18:17",
           "level": "HSK 4",
           "tip": "HSK 4"
@@ -405,7 +405,7 @@
           "date": "2027-09-06",
           "youtube": "mw4GahbLciQ",
           "emoji": "🧩",
-          "title": "모든 일엔 이유가 있다 (인생의 법칙 2)",
+          "title": "每件事都有它的原因（人生法则 2）",
           "duration": "18:39",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -415,7 +415,7 @@
           "date": "2027-09-13",
           "youtube": "diIpII_ceQo",
           "emoji": "💧",
-          "title": "모든 일에는 때가 있다 — 水到渠成 (인생의 법칙 3)",
+          "title": "凡事都有它的时机——水到渠成（人生法则 3）",
           "duration": "13:05",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -425,7 +425,7 @@
           "date": "2027-09-20",
           "youtube": "d0Ixh4Wlby4",
           "emoji": "🐎",
-          "title": "말을 잃은 것이 행운? — 塞翁失马",
+          "title": "丢了马是福气吗？——塞翁失马",
           "duration": "20:02",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"
@@ -435,7 +435,7 @@
           "date": "2027-09-27",
           "youtube": "GnTfG-xJ8Xg",
           "emoji": "⛰️",
-          "title": "고생 끝에 낙 — 쉬운 선택이 힘든 삶을 만든다",
+          "title": "先苦后甜——容易的选择带来艰难的人生",
           "duration": "16:03",
           "level": "HSK 4–5",
           "tip": "HSK 4–5"

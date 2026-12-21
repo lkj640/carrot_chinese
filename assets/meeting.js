@@ -9,7 +9,7 @@
   // 대본 문장: 글자 하나하나를 따로 감싸서, 읽는 위치를 글자 단위로 색칠할 수 있게 해요
   const ZHK = (zh, py) => { const r = py && ruby(zh, py); return r || [...String(zh)].map(c => /\p{Script=Han}/u.test(c) ? `<span class="u">${esc(c)}</span>` : esc(c)).join(""); };
   const PYL = (zh, py) => py && !ruby(zh, py) ? `<div class="py">${esc(py)}</div>` : "";
-  const sayBtn = text => `<button class="say" data-say="${esc(text)}" aria-label="발음 듣기">🔊</button>`;
+  const sayBtn = text => `<button class="say" data-say="${esc(text)}" aria-label="听发音">🔊</button>`;
   function say(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -31,7 +31,7 @@
   const base = m ? `meetings/${m.date}/` + (ex ? ex.id + "/" : "") : "";
   const L = m && !(qs.get("x") && !ex) ? await fetch(base + "data.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null) : null;
   if (!L) {
-    $("hero").innerHTML = '<h1>모임 자료를 찾을 수 없어요</h1><p><a href="./">홈으로 돌아가기</a></p>';
+    $("hero").innerHTML = '<h1>找不到聚会资料</h1><p><a href="./">回到首页</a></p>';
     document.querySelectorAll(".pane,.bar,.tabs").forEach(e => e.remove());
     return;
   }
@@ -41,21 +41,21 @@
     try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
     if (same && history.length > 1) history.back(); else location.href = "./";
   };
-  const who = Object.assign({ A: "A", B: "B", N: "📢", V: "단어" }, L.speakers);
+  const who = Object.assign({ A: "A", B: "B", N: "📢", V: "生词" }, L.speakers);
   document.title = `${m.title} · ${fmtDate(m.date)} · ${site.site.title}`;
-  $("ttl").textContent = `${fmtDate(m.date)} · ` + (ex ? `자료 ${mm.extras.indexOf(ex) + 2}` : lab(m)) + ` · ${channel}`;
+  $("ttl").textContent = `${fmtDate(m.date)} · ` + (ex ? `资料 ${mm.extras.indexOf(ex) + 2}` : lab(m)) + ` · ${channel}`;
   // 같은 모임의 자료(본 자료 + 추가 자료) 사이를 오가는 버튼
-  const mats = mm.extras && mm.extras.length ? [{ href: `meeting.html?d=${mm.date}`, on: !ex, label: `${mm.emoji || ""} 자료 1 · ${lab(mm)}` },
-    ...mm.extras.map((e, i) => ({ href: `meeting.html?d=${mm.date}&x=${encodeURIComponent(e.id)}`, on: ex === e, label: `${e.emoji || "📎"} 자료 ${i + 2}${e.short ? " · " + e.short : ""}` }))] : [];
-  // 출연: 모든 구간에서 A·B 이름이 같을 때만 보여 줘요 (구간마다 인물이 바뀌는 자료는 생략)
+  const mats = mm.extras && mm.extras.length ? [{ href: `meeting.html?d=${mm.date}`, on: !ex, label: `${mm.emoji || ""} 资料 1 · ${lab(mm)}` },
+    ...mm.extras.map((e, i) => ({ href: `meeting.html?d=${mm.date}&x=${encodeURIComponent(e.id)}`, on: ex === e, label: `${e.emoji || "📎"} 资料 ${i + 2}${e.short ? " · " + e.short : ""}` }))] : [];
+  // 主播：모든 구간에서 A·B 이름이 같을 때만 보여 줘요 (구간마다 인물이 바뀌는 자료는 생략)
   const names = k => new Set(L.sections.map(s => (s.who && s.who[k]) || who[k]));
   const cast = ["A", "B"].filter(k => L.sections.some(s => s.lines.some(l => l.s === k)))
     .map(k => [k, [...names(k)]]).filter(([k, v]) => v.length === 1 && v[0] !== k).map(([k, v]) => [k, v[0]]);
   $("hero").innerHTML = `<div class="chips"><span class="chip yel">${esc(channel)}</span>${ex ? "" : `<span class="chip">${esc(lab(m))}</span>`}<span class="chip">${esc(m.level || "HSK 1")}</span>${m.duration ? `<span class="chip">⏱ ${esc(m.duration)}</span>` : ""}</div>
     <h1>${esc(m.emoji || "")} ${esc(m.title)}</h1><div class="es" lang="zh-CN">${esc(m.es || "")}</div>
     ${L.summary ? `<p>${esc(L.summary)}</p>` : ""}
-    ${cast.length ? `<div class="cast">출연: ${cast.map(([k, v], i) => `<b class="sp${i}">${esc(v)}</b>`).join(" · ")}</div>` : ""}
-    ${m.youtube ? `<p><a href="https://www.youtube.com/watch?v=${esc(m.youtube)}" target="_blank" rel="noopener">▶ 유튜브에서 원본 보기</a></p>` : ""}
+    ${cast.length ? `<div class="cast">主播：${cast.map(([k, v], i) => `<b class="sp${i}">${esc(v)}</b>`).join(" · ")}</div>` : ""}
+    ${m.youtube ? `<p><a href="https://www.youtube.com/watch?v=${esc(m.youtube)}" target="_blank" rel="noopener">▶ 在 YouTube 上看原视频</a></p>` : ""}
     ${mats.length ? `<nav class="mats">${mats.map(x => `<a href="${x.href}"${x.on ? ' aria-current="page"' : ""}>${esc(x.label)}</a>`).join("")}</nav>` : ""}`;
 
   // ---------- 탭 ----------
@@ -79,7 +79,7 @@
   window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
   // ---------- 대본 ----------
-  let html = "", opts = '<option value="">📍 구간으로 이동…</option>', n = 0;
+  let html = "", opts = '<option value="">📍 跳到某一部分…</option>', n = 0;
   const SP = { A: "sp0", B: "sp1", V: "sp2", N: "nar" };
   L.sections.forEach((s, si) => {
     const t0 = s.lines[0] ? s.lines[0].t : 0;
@@ -105,7 +105,7 @@
     $("optPyWrap").hidden = false;
     bindOpt("optPy", "cs_py", true, v => document.body.classList.toggle("no-py", !v));
   }
-  bindOpt("optKo", "cs_ko", true, v => document.body.classList.toggle("no-ko", !v));
+  bindOpt("optKo", "cs_ko2", false, v => document.body.classList.toggle("no-ko", !v));
   bindOpt("optHide", "cs_hide", false, v => document.body.classList.toggle("hide-es", v));
   bindOpt("optScroll", "cs_scroll", true, () => {});
   bindOpt("optKara", "cs_kara", true, () => {});
@@ -137,8 +137,8 @@
     const sw = document.createElement("div");
     sw.className = "srcsw";
     sw.setAttribute("role", "group");
-    sw.setAttribute("aria-label", "재생 방식");
-    sw.innerHTML = '<button type="button" data-src="audio">🎧 MP3 (광고 없음)</button><button type="button" data-src="yt">🎬 유튜브 영상</button>';
+    sw.setAttribute("aria-label", "播放方式");
+    sw.innerHTML = '<button type="button" data-src="audio">🎧 MP3（无广告）</button><button type="button" data-src="yt">🎬 YouTube 视频</button>';
     ytBox.before(sw);
     sw.onclick = async e => {
       const b = e.target.closest("[data-src]");
@@ -276,7 +276,7 @@
   // 예습 완료 체크
   const doneKey = m.date + (ex ? "|" + ex.id : "");
   const done = store.get("cs_done", {});
-  const paintDone = () => { $("doneBtn").textContent = done[doneKey] ? "✅ 예습 완료! (다시 누르면 취소)" : "🎉 이 모임 예습 완료하기"; };
+  const paintDone = () => { $("doneBtn").textContent = done[doneKey] ? "✅ 预习完成！（再按一次取消）" : "🎉 完成这次预习"; };
   $("doneBtn").onclick = () => { if (done[doneKey]) delete done[doneKey]; else done[doneKey] = Date.now(); store.set("cs_done", done); paintDone(); };
   paintDone();
 
@@ -296,7 +296,7 @@
       if (c.tip) g += `<div class="tip">💡 ${esc(c.tip)}</div>`;
       g += `</section>`;
     }
-    if ((L.phrases || []).length) g += `<section class="card gcard"><h3>🗣 따라 말해 보기 — 핵심 문장</h3>${L.phrases.map(exRow).join("")}</section>`;
+    if ((L.phrases || []).length) g += `<section class="card gcard"><h3>🗣 跟着说——核心句子</h3>${L.phrases.map(exRow).join("")}</section>`;
     $("pane-grammar").innerHTML = g;
   }
 
@@ -304,16 +304,16 @@
   const vkey = "cs_vocab_" + m.date + (ex ? "_" + ex.id : "");
   const known = new Set(store.get(vkey, []));
   const groups = (L.vocab || []).map((g, gi) => ({ title: g.title, rows: g.rows.map((r, ri) => {
-    const [w, py, mean] = r.length > 2 ? r : [r[0], "", r[1]];
-    return { id: gi + "-" + ri, w, py, mean };
+    const [w, py, mean, def] = r.length > 2 ? r : [r[0], "", r[1]]; // def: 중국어 풀이
+    return { id: gi + "-" + ri, w, py, mean, def };
   }) }));
   const total = groups.reduce((s, g) => s + g.rows.length, 0);
   let vfilter = "all";
   $("pane-vocab").innerHTML = `<div class="vtools">
-      <div class="seg" id="vseg"><button data-f="all" aria-pressed="true">전체</button><button data-f="todo" aria-pressed="false">못 외운 것</button><button data-f="known" aria-pressed="false">외운 것</button></div>
-      <label class="opts" style="margin:0"><input type="checkbox" id="optCover"> 뜻 가리기</label>
+      <div class="seg" id="vseg"><button data-f="all" aria-pressed="true">全部</button><button data-f="todo" aria-pressed="false">还没记住</button><button data-f="known" aria-pressed="false">已记住</button></div>
+      <label class="opts" style="margin:0"><input type="checkbox" id="optCover"> 隐藏意思</label>
       <span class="hint" id="vcount"></span>
-    </div><div id="vlist"></div><p class="hint">외운 단어 기록은 이 기기에만 저장돼요. 뜻을 가린 뒤 단어를 누르면 뜻이 보여요.</p>`;
+    </div>${groups.some(g => g.rows.some(v => v.def)) ? "" : '<p class="hint nodef">想看意思，请打开右上角的“韩语翻译”。</p>'}<div id="vlist"></div><p class="hint">记住的单词只保存在这台设备上。隐藏意思以后，点单词就能看到意思。</p>`;
   function renderVocab() {
     $("vlist").innerHTML = groups.map(g => {
       const rows = g.rows.filter(v => vfilter === "all" || (vfilter === "known") === known.has(v.id));
@@ -321,11 +321,11 @@
       return `<div class="vgroup">${groups.length > 1 ? `<h2>${esc(g.title)}</h2>` : ""}<div class="vgrid">${rows.map(v => {
         const k = known.has(v.id);
         return `<div class="vcard${k ? " known" : ""}" data-k="${v.id}">
-          <div>${PYL(v.w, v.py)}<span class="w" lang="zh-CN">${ZH(v.w, v.py)}</span> ${sayBtn(v.w)}<div class="m">${esc(v.mean)}</div></div>
-          <div class="acts"><button class="k">${k ? "✓ 외웠어요" : "외웠어요"}</button></div></div>`;
+          <div>${PYL(v.w, v.py)}<span class="w" lang="zh-CN">${ZH(v.w, v.py)}</span> ${sayBtn(v.w)}${v.def ? `<div class="m">${esc(v.def)}</div>` : ""}<div class="ko">${esc(v.mean)}</div></div>
+          <div class="acts"><button class="k">${k ? "✓ 记住了" : "记住了"}</button></div></div>`;
       }).join("")}</div></div>`;
-    }).join("") || '<p class="hint">해당하는 단어가 없어요.</p>';
-    $("vcount").textContent = `${known.size} / ${total} 외움`;
+    }).join("") || '<p class="hint">没有符合的单词。</p>';
+    $("vcount").textContent = `${known.size} / ${total} 已记住`;
   }
   $("vseg").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -351,17 +351,17 @@
     answered = 0; correct = 0;
     $("pane-quiz").innerHTML = `<div class="score" id="score"></div>` +
       quiz.map((q, qi) => `<section class="card qcard" data-q="${qi}">
-        <div class="qn">문제 ${qi + 1}</div><div class="q" lang="zh-CN">${esc(q.q)}</div>
+        <div class="qn">第 ${qi + 1} 题</div><div class="q" lang="zh-CN">${esc(q.q)}</div>
         ${q.options.map((o, oi) => `<button class="opt" data-o="${oi}" lang="zh-CN">${esc(o)}</button>`).join("")}
         <div class="explain" hidden>${esc(q.explain || "")}</div></section>`).join("") +
-      `<div class="done-box"><button class="btn" id="retry">🔄 다시 풀기</button></div>`;
+      `<div class="done-box"><button class="btn" id="retry">🔄 再做一次</button></div>`;
     paintScore();
     $("retry").onclick = () => { renderQuiz(); window.scrollTo(0, 0); };
   }
   function paintScore() {
     $("score").textContent = answered === quiz.length
-      ? `🎯 결과: ${quiz.length}문제 중 ${correct}개 정답! ${correct === quiz.length ? "太棒了！🎉" : correct >= quiz.length * 0.7 ? "很好！👏" : "加油！다시 도전해 봐요 💪"}`
-      : `${answered} / ${quiz.length} 풀었어요 · 정답 ${correct}개`;
+      ? `🎯 结果：${quiz.length} 题答对了 ${correct} 题！ ${correct === quiz.length ? "太棒了！🎉" : correct >= quiz.length * 0.7 ? "很好！👏" : "加油！再试一次吧 💪"}`
+      : `${answered} / ${quiz.length} 已完成 · 答对 ${correct} 题`;
   }
   if (hasQuiz) {
     $("pane-quiz").addEventListener("click", e => {
@@ -379,15 +379,15 @@
   // ---------- 토론 (그 주에 영상을 보고 이야기할 주제 · 고른 이유) ----------
   if (hasTalk) {
     const D = L.discussion;
-    $("pane-talk").innerHTML = `<section class="card gcard talk"><h3>💬 ${esc(D.title || "이번 주 토론 주제")}</h3>
+    $("pane-talk").innerHTML = `<section class="card gcard talk"><h3>💬 ${esc(D.title || "本周讨论话题")}</h3>
         ${D.intro ? `<p class="lead">${esc(D.intro)}</p>` : ""}</section>` +
       D.topics.map((q, i) => `<section class="tq">
-        <div class="tq-n">主题 ${i + 1} · 토론 주제 ${i + 1}</div>
+        <div class="tq-n">话题 ${i + 1}</div>
         ${PYL(q.zh, q.py)}<div class="tq-q es" lang="zh-CN">${ZH(q.zh, q.py)} ${sayBtn(q.zh)}</div>
         <div class="ko">${esc(q.ko)}</div>
-        ${q.t != null ? `<button class="tq-play" data-t="${q.t}">▶ 관련 장면 ${fmt(q.t)}부터 듣기</button>` : ""}
-        ${q.why ? `<div class="tip why"><b>🎯 이 주제를 고른 이유</b><br>${esc(q.why)}</div>` : ""}
-        ${(q.hints || []).length ? `<div class="tq-hl">💡 이렇게 말해 봐요</div>${q.hints.map(exRow).join("")}` : ""}
+        ${q.t != null ? `<button class="tq-play" data-t="${q.t}">▶ 相关片段：从 ${fmt(q.t)} 开始听</button>` : ""}
+        ${q.why ? `<div class="tip why"><b>🎯 为什么选这个话题</b><br>${esc(q.why)}</div>` : ""}
+        ${(q.hints || []).length ? `<div class="tq-hl">💡 可以这样说</div>${q.hints.map(exRow).join("")}` : ""}
       </section>`).join("");
     $("pane-talk").addEventListener("click", e => {
       const b = e.target.closest(".tq-play"); if (!b) return;
