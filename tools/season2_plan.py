@@ -89,7 +89,7 @@ plan = {
     "playlist": "https://www.youtube.com/@ChineseDailyPodcast/videos",
     "playlistLabel": "▶ 查看 Chinese Daily Podcast 全部视频",
     "start": START.isoformat(),
-    "note": f"每周一晚上7点开始，用两个小时听一集、聊一集。我们选了 {n} 个人人都能结合自己经历来聊的日常话题，分成 {len(UNITS)} 个单元。"
+    "note": f"每周一晚上7点开始，用两个小时学一集、聊一集：前半部分复习视频里的生词和课文，后半部分自由讨论。我们选了 {n} 个人人都能结合自己经历来聊的日常话题，分成 {len(UNITS)} 个单元。"
             "级别以频道标注为准；写着“估计”的，是频道没有标注、我们根据内容判断的。聚会日期可能会根据情况调整。",
     "stages": stages,
 }

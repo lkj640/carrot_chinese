@@ -13,6 +13,9 @@
   const list = data.meetings;
   const next = list.find(m => isUpcoming(m.date, today));
   const link = m => `meeting.html?d=${m.date}`;
+  // 장소 안내(기본값 defaults.placeNote)와 매주 진행 방식(defaults.format)
+  const note = t => t ? `<br><span class="hint">${esc(t)}</span>` : "";
+  const flow = D.format ? `<dt>📋 流程</dt><dd>${D.format.map(esc).join("<br>")}</dd>` : "";
   let html = "";
 
   if (next) {
@@ -25,8 +28,8 @@
       <div class="es" lang="zh-CN">${esc(next.es || "")}</div>
       <dl class="info">
         <dt>📅 时间</dt><dd>${fmtDate(next.date)} ${esc(next.time || D.time)}</dd>
-        <dt>📍 地点</dt><dd>${(next.mapUrl || D.mapUrl) ? `<a href="${esc(next.mapUrl || D.mapUrl)}" target="_blank" rel="noopener">${esc(next.place || D.place)}</a>` : esc(next.place || D.place)}${next.placeNote ? `<br><span class="hint">${esc(next.placeNote)}</span>` : ""}</dd>
-        <dt>🎒 准备</dt><dd>${esc(next.bring || D.bring)}</dd>
+        <dt>📍 地点</dt><dd>${(next.mapUrl || D.mapUrl) ? `<a href="${esc(next.mapUrl || D.mapUrl)}" target="_blank" rel="noopener">${esc(next.place || D.place)}</a>` : esc(next.place || D.place)}${note(next.place ? next.placeNote : D.placeNote)}</dd>
+        ${flow}<dt>🎒 准备</dt><dd>${esc(next.bring || D.bring)}</dd>
       </dl>
       ${next.tags ? `<div class="chips">${next.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
       ${next.greeting ? `<div class="msg greet">${next.greeting.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
@@ -47,8 +50,8 @@
         <div class="msg">${fmtDate(pw.date)}的聚会按照进度表聊这个话题。详细资料很快会上传，可以先听听<a href="https://www.youtube.com/watch?v=${esc(pw.youtube)}" target="_blank" rel="noopener">YouTube 视频</a>！</div>`
       : `<h2>下次聚会的内容很快会通知</h2>`}
       <dl class="info"><dt>📅 时间</dt><dd>${pw ? fmtDate(pw.date) : esc(D.day)} ${esc(D.time)}</dd>
-      <dt>📍 地点</dt><dd>${D.mapUrl ? `<a href="${esc(D.mapUrl)}" target="_blank" rel="noopener">${esc(D.place)}</a>` : esc(D.place)}</dd>
-      <dt>🎒 准备</dt><dd>${esc(D.bring)}</dd></dl></section>`;
+      <dt>📍 地点</dt><dd>${D.mapUrl ? `<a href="${esc(D.mapUrl)}" target="_blank" rel="noopener">${esc(D.place)}</a>` : esc(D.place)}${note(D.placeNote)}</dd>
+      ${flow}<dt>🎒 准备</dt><dd>${esc(D.bring)}</dd></dl></section>`;
   }
 
   html += "<!--plan-->";
