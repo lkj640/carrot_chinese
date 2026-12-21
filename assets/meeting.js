@@ -73,6 +73,7 @@
     tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
     document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + name));
     $("bar").style.display = name === "listen" ? "" : "none";
+    $("koSw").hidden = name === "listen" || name === "quiz";
     window.scrollTo(0, 0);
   }
   tabs.forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.tab); showTab(b.dataset.tab); });
@@ -105,7 +106,9 @@
     $("optPyWrap").hidden = false;
     bindOpt("optPy", "cs_py", true, v => document.body.classList.toggle("no-py", !v));
   }
-  bindOpt("optKo", "cs_ko2", false, v => document.body.classList.toggle("no-ko", !v));
+  // 본문 번역은 듣기 탭 옵션(기본 켜짐), 토론·정리·단어장의 번역은 상단 「韩语翻译」(기본 꺼짐)
+  bindOpt("optKo", "cs_ko", true, v => document.body.classList.toggle("no-ko", !v));
+  bindOpt("optKo2", "cs_ko2", false, v => document.body.classList.toggle("no-ko2", !v));
   bindOpt("optHide", "cs_hide", false, v => document.body.classList.toggle("hide-es", v));
   bindOpt("optScroll", "cs_scroll", true, () => {});
   bindOpt("optKara", "cs_kara", true, () => {});

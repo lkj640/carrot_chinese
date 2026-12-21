@@ -493,11 +493,11 @@ rt { color: color-mix(in srgb, var(--zhu) 70%, var(--mut)); }
 .line.kara .es ruby.said, .line.kara .es .u.said { color: var(--zhu); }
 .line.kara .es ruby.said rt { color: var(--zhu); }
 
-/* 전체 중국어 화면: 간체 글꼴 우선, 한국어 해석은 상단 「韩语翻译」을 켰을 때만 */
+/* 전체 중국어 화면: 간체 글꼴 우선, 본문 밖의 한국어 해석은 상단 「韩语翻译」을 켰을 때만 */
 body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
-body.no-ko .ko { display: none; }
+body.no-ko2 .pane:not(#pane-listen) .ko { display: none; }
 .kosw { margin-left: auto; flex: none; display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--mut); cursor: pointer; white-space: nowrap; }
 .kosw input { accent-color: var(--zhu); }
 .vcard > div > .ko { font-size: calc(13.5px * var(--z)); }
 body.cover .vcard:not(.open) .ko { filter: blur(6px); }
-body:not(.no-ko) .nodef { display: none; }
+body:not(.no-ko2) .nodef { display: none; }

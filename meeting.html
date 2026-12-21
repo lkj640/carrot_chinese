@@ -8,11 +8,11 @@
 <meta property="og:description" content="点句子就能从那里播放 · 拼音 · 讨论话题 · 语法 · 生词 · 小测验">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇨🇳</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=26">
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <div class="row"><a class="back" id="backLink" href="./">‹ 🇨🇳 胡萝卜中文</a><div class="ttl" id="ttl"></div><label class="kosw"><input type="checkbox" id="optKo"> 韩语翻译</label></div>
+  <div class="row"><a class="back" id="backLink" href="./">‹ 🇨🇳 胡萝卜中文</a><div class="ttl" id="ttl"></div><label class="kosw" id="koSw"><input type="checkbox" id="optKo2"> 韩语翻译</label></div>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="listen" aria-selected="true">🎧 听力</button>
     <button role="tab" data-tab="talk" aria-selected="false" hidden>💬 讨论</button>
@@ -30,6 +30,7 @@
     <div class="fsz">字号 <div class="seg" id="fseg"><button data-z="1">标准</button><button data-z="1.15">大</button><button data-z="1.3">特大</button></div></div>
     <div class="opts">
       <label id="optPyWrap" hidden><input type="checkbox" id="optPy" checked> 显示拼音</label>
+      <label><input type="checkbox" id="optKo" checked> 한국어 번역 보기</label>
       <label><input type="checkbox" id="optHide"> 隐藏中文（听力练习）</label>
       <label><input type="checkbox" id="optKara" checked> 朗读跟随变色</label>
       <label><input type="checkbox" id="optScroll" checked> 自动滚动</label>
@@ -62,6 +63,6 @@
 </div></div>
 
 <script src="assets/common.js?v=5"></script>
-<script src="assets/meeting.js?v=24"></script>
+<script src="assets/meeting.js?v=26"></script>
 </body>
 </html>
