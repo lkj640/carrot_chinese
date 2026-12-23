@@ -163,7 +163,7 @@
     const readyP = new Promise(res => {
       window.onYouTubeIframeAPIReady = () => {
         yt = new YT.Player("yt", {
-          videoId: m.youtube, host: "https://www.youtube-nocookie.com",
+          videoId: m.youtube,
           playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
           events: {
             onReady: () => { ready = true; yt.setPlaybackRate(+$("rate").value); res(); },
