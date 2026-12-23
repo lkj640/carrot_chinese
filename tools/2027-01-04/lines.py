@@ -1,5 +1,5 @@
 # 2027-01-04 · 시즌 2 2회차 — Chinese Daily Podcast "社交媒体是好是坏" (HSK 3–4, 14:50)
-# 유튜브 중국어·한국어 자막을 문장 단위로 이었어요. 화자는 내용으로 나눴어요. A = 李明, B = 王雨
+# 유튜브 중국어·한국어 자막을 문장 단위로 이었어요. 화자는 내용으로 나눈 뒤 음성의 목소리 높이로 확인했어요. A = 李明, B = 王雨
 YOUTUBE = "Q1FO6dr5T_Y"
 END = 14 * 60 + 50
 
@@ -116,12 +116,12 @@ L = [
 ("A", 435.5, "你想想，我们在社交媒体上看到的，是不是大部分都是别人生活中最好的部分？", "Nǐ xiǎng xiang, wǒ men zài shè jiāo méi tǐ shàng kàn dào de, shì bú shì dà bù fen dōu shì bié rén shēng huó zhōng zuì hǎo de bù fen?", "생각해 봐, 우리가 소셜 미디어에서 보는 것들은, 대부분 다른 사람들 삶의 가장 좋은 부분들이잖아?"),
 ("A", 442.4, "他们去旅游的照片，他们成功的工作，他们和家人朋友快乐的时光。", "Tā men qù lǚ yóu de zhào piàn, tā men chéng gōng de gōng zuò, tā men hé jiā rén péng you kuài lè de shí guāng.", "그들이 여행 간 사진, 직장에서의 성공, 가족이나 친구들과 함께하는 행복한 시간들."),
 ("B", 448.2, "好像……是的。", "Hǎo xiàng…… shì de.", "듣고 보니... 그런 것 같네."),
-("A", 450.2, "很少有人会分享自己失败了，或者今天心情很难过。", "Hěn shǎo yǒu rén huì fēn xiǎng zì jǐ shī bài le, huò zhě jīn tiān xīn qíng hěn nán guò.", "자신의 실패나, 오늘 너무 슬프다는 걸 공유하는 사람은 거의 없잖아."),
-("A", 455.1, "大家总是想把自己最好的一面给大家看。", "Dà jiā zǒng shì xiǎng bǎ zì jǐ zuì hǎo de yí miàn gěi dà jiā kàn.", "다들 다른 사람들에게 자신의 가장 좋은 모습만 보여주고 싶어 하지."),
+("B", 450.2, "很少有人会分享自己失败了，或者今天心情很难过。", "Hěn shǎo yǒu rén huì fēn xiǎng zì jǐ shī bài le, huò zhě jīn tiān xīn qíng hěn nán guò.", "자신의 실패나, 오늘 너무 슬프다는 걸 공유하는 사람은 거의 없잖아."),
+("B", 455.1, "大家总是想把自己最好的一面给大家看。", "Dà jiā zǒng shì xiǎng bǎ zì jǐ zuì hǎo de yí miàn gěi dà jiā kàn.", "다들 다른 사람들에게 자신의 가장 좋은 모습만 보여주고 싶어 하지."),
 ("A", 459.0, "问题就出在这里。", "Wèn tí jiù chū zài zhè lǐ.", "문제가 바로 거기 있어."),
 ("A", 460.9, "当我们每天看这些“完美”的生活时，我们很容易会开始和他们比较。", "Dāng wǒ men měi tiān kàn zhè xiē \"wán měi\" de shēng huó shí, wǒ men hěn róng yì huì kāi shǐ hé tā men bǐ jiào.", "우리가 매일 이런 '완벽한' 삶을 보게 되면, 쉽게 그들과 우리 자신을 비교하기 시작해."),
 ("A", 466.5, "我们会想：“为什么他的生活那么好？为什么他那么成功？我是不是不够好？”", "Wǒ men huì xiǎng: \"wèi shén me tā de shēng huó nà me hǎo? Wèi shén me tā nà me chéng gōng? Wǒ shì bú shì bú gòu hǎo?\"", "그리고 이렇게 생각하지. '왜 쟤 삶은 저렇게 좋을까? 왜 저렇게 성공했을까? 내가 부족한 건가?'"),
-("B", 473.2, "啊，我完全明白你的意思了。", "À, wǒ wán quán míng bai nǐ de yì si le.", "아, 무슨 말인지 완전히 이해했어."),
+("B", 472.7, "啊，我完全明白你的意思了。", "À, wǒ wán quán míng bai nǐ de yì si le.", "아, 무슨 말인지 완전히 이해했어."),
 ("B", 475.8, "我有过这种感觉。", "Wǒ yǒu guo zhè zhǒng gǎn jué.", "나도 그런 기분을 느낀 적이 있거든."),
 ("B", 477.6, "特别是看到朋友买了新车或者新房子，或者去了一个我很想去但是没钱去的地方，我心里会有一点点不舒服。", "Tè bié shì kàn dào péng you mǎi le xīn chē huò zhě xīn fáng zi, huò zhě qù le yí ge wǒ hěn xiǎng qù dàn shì méi qián qù de dì fang, wǒ xīn lǐ huì yǒu yì diǎn diǎn bù shū fu.", "특히 친구가 새 차나 새 집을 샀을 때, 혹은 내가 정말 가고 싶었지만 돈이 없어서 못 간 곳으로 여행 간 걸 볼 때면, 마음이 좀 안 좋더라고."),
 ("B", 487.6, "我知道不应该这样，但还是会忍不住去比较。", "Wǒ zhī dao bù yīng gāi zhè yàng, dàn hái shi huì rěn bu zhù qù bǐ jiào.", "그러면 안 된다는 건 알지만, 비교하는 걸 멈출 수가 없어."),
@@ -173,7 +173,7 @@ L = [
 ("B", 691.8, "我同意！我们可以选择我们看什么。", "Wǒ tóng yì! Wǒ men kě yǐ xuǎn zé wǒ men kàn shén me.", "동의해! 우린 뭘 볼지 선택할 수 있잖아."),
 ("B", 695.0, "如果一些内容总是让我觉得有压力，或者让我觉得自己的生活不够好，我也许应该少看一些。", "Rú guǒ yì xiē nèi róng zǒng shì ràng wǒ jué de yǒu yā lì, huò zhě ràng wǒ jué de zì jǐ de shēng huó bú gòu hǎo, wǒ yě xǔ yīng gāi shǎo kàn yì xiē.", "만약 나한테 항상 압박감을 주거나, 내 삶이 부족하다고 느끼게 만드는 콘텐츠가 있다면, 아마 그런 걸 덜 봐야 할 것 같아."),
 ("A", 703.4, "说得对。最后一点，也是我个人觉得最重要的一点，就是要记住：社交媒体不是真实生活的全部。", "Shuō de duì. Zuì hòu yì diǎn, yě shì wǒ gè rén jué de zuì zhòng yào de yì diǎn, jiù shì yào jì zhù: shè jiāo méi tǐ bú shì zhēn shí shēng huó de quán bù.", "네 말이 맞아. 마지막으로, 이건 개인적으로 가장 중요하다고 생각하는 점인데, 바로 이걸 기억하는 거야: 소셜 미디어가 실제 삶의 전부는 아니라는 사실 말이야."),
-("B", 712.0, "对，就像你说的“窗户”的比喻一样。", "Duì, jiù xiàng nǐ shuō de \"chuāng hu\" de bǐ yù yí yàng.", "맞아, 네가 아까 말했던 그 '창문' 비유처럼."),
+("B", 711.9, "对，就像你说的“窗户”的比喻一样。", "Duì, jiù xiàng nǐ shuō de \"chuāng hu\" de bǐ yù yí yàng.", "맞아, 네가 아까 말했던 그 '창문' 비유처럼."),
 ("A", 715.2, "是的。我们应该花更多的时间，去关心我们身边的、真实的生活。", "Shì de. Wǒ men yīng gāi huā gèng duō de shí jiān, qù guān xīn wǒ men shēn biān de, zhēn shí de shēng huó.", "응. 우리는 우리 주변의 실제 삶에 더 많은 시간을 할애하고 신경을 써야 해."),
 ("A", 721.2, "多和家人面对面地聊天，多和朋友出去走一走，去感受阳光和空气，去做一些真正让你感到快乐和有成就感的事情。", "Duō hé jiā rén miàn duì miàn de liáo tiān, duō hé péng you chū qu zǒu yi zǒu, qù gǎn shòu yáng guāng hé kōng qì, qù zuò yì xiē zhēn zhèng ràng nǐ gǎn dào kuài lè hé yǒu chéng jiù gǎn de shì qing.", "가족들과 더 많이 마주 보고 이야기하고, 친구들과 더 자주 밖으로 나가고, 햇빛과 공기를 느끼고, 정말로 즐거움과 성취감을 느낄 수 있는 일들을 하는 거지."),
 ("A", 731.8, "当你自己的生活很充实的时候，你就不会那么在意社交媒体上的那些“完美”了。", "Dāng nǐ zì jǐ de shēng huó hěn chōng shí de shí hou, nǐ jiù bú huì nà me zài yì shè jiāo méi tǐ shàng de nà xiē \"wán měi\" le.", "자기 자신의 삶이 충만하다면, 소셜 미디어 속의 그 '완벽함' 따위는 별로 신경 쓰지 않게 될 거야."),
@@ -204,13 +204,13 @@ L = [
 ("B", 842.6, "我们把每一期节目的完整文本都放在了博客上。", "Wǒ men bǎ měi yì qī jié mù de wán zhěng wén běn dōu fàng zài le bó kè shàng.", "매 에피소드의 전체 대본을 블로그에 올려두었습니다."),
 ("B", 846.9, "博客的地址是chinesedailypodcast.blogspot.com。", "Bó kè de dì zhǐ shì chinesedailypodcast.blogspot.com.", "블로그 주소는 chinesedailypodcast.blogspot.com 입니다."),
 ("A", 851.7, "是的，欢迎大家去看和学习。", "Shì de, huān yíng dà jiā qù kàn hé xué xí.", "네, 많이들 오셔서 보시고 공부하셨으면 좋겠습니다."),
-("A", 854.6, "那么，听众朋友们，今天我们想问你的问题是：那你呢？你怎么用社交媒体？", "Nà me, tīng zhòng péng you men, jīn tiān wǒ men xiǎng wèn nǐ de wèn tí shì: nà nǐ ne? Nǐ zěn me yòng shè jiāo méi tǐ?", "그럼, 청취자 여러분, 오늘 여러분께 드릴 질문은 이것입니다. 여러분은 어떠신가요? 소셜 미디어를 어떻게 사용하고 계시나요?"),
-("A", 861.5, "它对你来说，有什么好处和坏处呢？", "Tā duì nǐ lái shuō, yǒu shén me hǎo chu hé huài chu ne?", "여러분에게 어떤 장단점이 있나요?"),
-("A", 864.6, "你有什么好方法来找到平衡吗？", "Nǐ yǒu shén me hǎo fāng fǎ lái zhǎo dào píng héng ma?", "균형을 찾기 위한 여러분만의 좋은 방법이 있나요?"),
+("B", 854.6, "那么，听众朋友们，今天我们想问你的问题是：那你呢？你怎么用社交媒体？", "Nà me, tīng zhòng péng you men, jīn tiān wǒ men xiǎng wèn nǐ de wèn tí shì: nà nǐ ne? Nǐ zěn me yòng shè jiāo méi tǐ?", "그럼, 청취자 여러분, 오늘 여러분께 드릴 질문은 이것입니다. 여러분은 어떠신가요? 소셜 미디어를 어떻게 사용하고 계시나요?"),
+("B", 861.5, "它对你来说，有什么好处和坏处呢？", "Tā duì nǐ lái shuō, yǒu shén me hǎo chu hé huài chu ne?", "여러분에게 어떤 장단점이 있나요?"),
+("B", 864.6, "你有什么好方法来找到平衡吗？", "Nǐ yǒu shén me hǎo fāng fǎ lái zhǎo dào píng héng ma?", "균형을 찾기 위한 여러분만의 좋은 방법이 있나요?"),
 ("B", 867.7, "请在我们的博客下面留言告诉我们吧！", "Qǐng zài wǒ men de bó kè xià miàn liú yán gào su wǒ men ba!", "저희 블로그 아래에 댓글을 남겨서 알려주세요!"),
 ("B", 870.7, "我们很想听听你的想法。", "Wǒ men hěn xiǎng tīng ting nǐ de xiǎng fǎ.", "여러분의 생각을 정말 듣고 싶습니다."),
 ("A", 872.8, "好的，那么这一期的“每天中文”就到这里。", "Hǎo de, nà me zhè yì qī de \"měi tiān zhōng wén\" jiù dào zhè lǐ.", "좋습니다, 오늘 '매일 중국어' 에피소드는 여기까지입니다."),
 ("A", 876.5, "感谢大家的收听。", "Gǎn xiè dà jiā de shōu tīng.", "청취해 주신 여러분, 모두 감사드립니다."),
-("A", 878.0, "我们下次再见！", "Wǒ men xià cì zài jiàn!", "다음에 또 만나요!"),
-("B", 879.4, "再见！", "Zài jiàn!", "안녕히 계세요!"),
+("B", 878.0, "我们下次再见！", "Wǒ men xià cì zài jiàn!", "다음에 또 만나요!"),
+("A", 879.4, "再见！", "Zài jiàn!", "안녕히 계세요!"),
 ]
