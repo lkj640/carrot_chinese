@@ -30,6 +30,13 @@ if __name__ == "__main__":
         assert t >= prev, f"시각 순서가 뒤집혔어요: {t} {zh}"
         prev = t
         secs[-1]["lines"].append({"s": s, "t": t, "es": zh, "py": py, "ko": ko})
+    tp = os.path.join(src, "times.json")  # 글자별 시각 (tools/char_times.py)
+    if os.path.exists(tp):
+        ls = [l for s in secs for l in s["lines"]]
+        ts = json.load(open(tp))
+        assert len(ls) == len(ts), "times.json 줄 수가 달라요: char_times.py를 다시 돌리세요"
+        for l, c in zip(ls, ts):
+            if c: l["c"] = c
     vocab = [{"title": t, "rows": [list(r) for r in rows]} for t, rows in VOCAB]
     data = {"speakers": DEFAULT_WHO, "sections": secs, "vocab": vocab}
     st = os.path.join(src, "study.json")

@@ -207,8 +207,10 @@
   // ---------- 화면 동기화 ----------
   let cur = -1, loopIdx = -1;
   const idxAt = t => { let lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { const k = (lo + hi) >> 1; if (T[k] <= t + 0.15) { r = k; lo = k + 1; } else hi = k - 1; } return r; };
-  // ---------- 읽는 글자 색칠 (노래방처럼) ----------
-  // 글자별 시각 정보는 없어서, 문장 시작~끝 사이를 글자 수로 나눠 추정해요.
+  // ---------- 지금 읽는 글자 하나만 색칠 ----------
+  // data.json 줄에 글자별 시각 c가 있으면(tools/char_times.py) 그대로 쓰고,
+  // 없으면 문장 시작~끝 사이를 글자 수로 나눠 추정해요.
+  const CT = L.sections.flatMap(s => s.lines.map(l => l.c));
   // 문장 뒤에 쉬는 시간이 길면 그만큼 기다리지 않도록 한 글자에 최대 0.5초로 잡아요.
   const units = i => lines[i]._u || (lines[i]._u = [...lines[i].querySelectorAll(".es ruby, .es .u")]);
   let karaN = -1;
@@ -217,14 +219,21 @@
     const u = units(cur);
     let n = u.length;
     if ($("optKara").checked && u.length) {
+      const c = CT[cur];
+      if (c && c.length === u.length + 1) {
+        n = 0;
+        while (n < c.length && c[n] <= t + 0.05) n++;
+      } else {
       const st = T[cur], next = cur + 1 < T.length ? T[cur + 1] : P.dur();
       const end = Math.max(st + 0.3, Math.min(next - 0.2, st + 0.35 + u.length * 0.5));
-      n = Math.max(0, Math.min(u.length, Math.ceil((t - st) / (end - st) * u.length)));
+      n = Math.max(1, Math.ceil((t - st) / (end - st) * u.length)); // 지금 읽는 글자(1부터)
+      }
+      if (n > u.length) n = 0; // 문장을 다 읽으면 표시를 지워요
     } else n = -1;
     if (n === karaN) return;
     karaN = n;
     lines[cur].classList.toggle("kara", n >= 0);
-    u.forEach((e, k) => e.classList.toggle("said", k < n));
+    u.forEach((e, k) => e.classList.toggle("said", k === n - 1));
   }
   function setActive(i) {
     if (i === cur) return;
@@ -251,7 +260,7 @@
       $("curT").textContent = fmt(t); $("durT").textContent = fmt(d);
       if (!dragging) $("seek").value = Math.round(t / d * 1000);
     }
-  }, 100);
+  }, 50);
   $("seek").addEventListener("input", () => { dragging = true; const d = P.dur(); if (d < 1e8) $("curT").textContent = fmt($("seek").value / 1000 * d); });
   $("seek").addEventListener("change", async () => { await P.readyP; const d = P.dur(); if (d < 1e8) P.seek($("seek").value / 1000 * d); dragging = false; });
 
