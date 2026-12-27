@@ -56,6 +56,7 @@
     ${L.summary ? `<p>${esc(L.summary)}</p>` : ""}
     ${cast.length ? `<div class="cast">主播：${cast.map(([k, v], i) => `<b class="sp${i}">${esc(v)}</b>`).join(" · ")}</div>` : ""}
     ${m.youtube ? `<p><a href="https://www.youtube.com/watch?v=${esc(m.youtube)}" target="_blank" rel="noopener">▶ 在 YouTube 上看原视频</a></p>` : ""}
+    ${m.script ? `<p><a class="btn" href="${esc(base + m.script)}" target="_blank" rel="noopener">📄 PDF：课文（带拼音）+ 讨论问题</a></p>` : ""}
     ${mats.length ? `<nav class="mats">${mats.map(x => `<a href="${x.href}"${x.on ? ' aria-current="page"' : ""}>${esc(x.label)}</a>`).join("")}</nav>` : ""}`;
 
   // ---------- 탭 ----------

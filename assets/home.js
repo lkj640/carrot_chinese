@@ -41,6 +41,7 @@
       ${next.noPage ? "" : `<div class="btns">
         <a class="btn primary" href="${link(next)}#listen">🎧 开始预习</a>
         <a class="btn" href="${link(next)}#talk">💬 看讨论话题</a>
+        ${next.script ? `<a class="btn" href="meetings/${next.date}/${esc(next.script)}" target="_blank" rel="noopener">📄 PDF</a>` : ""}
       </div>`}
     </section>`;
   } else {
