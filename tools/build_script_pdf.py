@@ -1,4 +1,4 @@
-"""모임에서 쓰는 PDF: 병음을 얹은 대본 + 토론 질문 (한국어 없음).
+"""모임에서 쓰는 PDF: 단어(병음·중국어 풀이·한국어 뜻) + 병음을 얹은 대본 + 토론 질문.
 
 사용법:  python3 tools/build_script_pdf.py 2026-12-28 [2027-01-04 ...]
   meetings.json과 meetings/<날짜>/data.json을 읽어 meetings/<날짜>/script.pdf를 만들어요.
@@ -26,6 +26,10 @@ ruby { ruby-align: center; } rt { font: 7.6pt/1.1 "Helvetica Neue", Arial, sans-
 .q .n { font-size: 10.5pt; font-weight: 600; color: #a81c1c; } .q .zh { font-size: 14.5pt; font-weight: 600; line-height: 1.95; } .q rt { font-weight: 400; font-size: 8pt; }
 .hint { font-size: 10pt; color: #7a2a1c; margin-top: 1mm; } .hs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; } .q .h { font-size: 11pt; font-weight: 400; line-height: 1.95; } .q .h rt { font-size: 7pt; }
 .w { border-bottom: .2mm solid #b9aa9c; height: 8.5mm; }
+.vg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; } .text { break-before: page; }
+.v { display: grid; grid-template-columns: 27mm 1fr; column-gap: 2.5mm; align-items: center; break-inside: avoid; border-bottom: .2mm solid #e3d6c8; padding: .8mm 0 1.2mm; }
+.v .zh { font-size: 13pt; font-weight: 600; line-height: 1.9; } .v .py { font: 8pt/1.2 "Helvetica Neue", Arial, sans-serif; color: #7d5a4a; }
+.v .d { font-size: 9.5pt; line-height: 1.35; } .v .ko { font: 8.5pt/1.35 "Apple SD Gothic Neo", sans-serif; color: #256455; }
 """
 def zh(z, p, cls="zh"):
     return f'<div class="{cls}" lang="zh-CN">{ruby(z, p) or e(z)}</div>'
@@ -37,7 +41,20 @@ def build(date, site):
     who_all = list(dict.fromkeys(n for s in d["sections"] for n in s["who"].values()))
     place = m.get("place") or site["defaults"]["place"]
     o = [f'<div class="top"><h1>{e(m["title"])}</h1><div class="meta">{e(m["label"])} · {day.year}年{day.month}月{day.day}日（周{"一二三四五六日"[day.weekday()]}）{e(m["time"])} · {e(place)}<br>'
-         f'{e(m["channel"])} · {e(m["level"])} · {e(m["duration"])} · 主播：{e("、".join(who_all))}</div></div>', "<h2>一、课文</h2>"]
+         f'{e(m["channel"])} · {e(m["level"])} · {e(m["duration"])} · 主播：{e("、".join(who_all))}</div></div>']
+    n = iter("一二三")
+    if d.get("vocab"):
+        o.append(f"<h2>{next(n)}、生词</h2>")
+        for g in d["vocab"]:
+            o.append(f'<h3>{e(g["title"])}</h3><div class="vg">')
+            for r in g["rows"]:
+                w, py, ko, df = r if len(r) > 3 else (r[0], "", r[1], "") if len(r) == 2 else (*r, "")
+                word = ruby(w, py)
+                word = f'<div class="zh" lang="zh-CN">{word}</div>' if word else f'<div><div class="zh" lang="zh-CN">{e(w)}</div><div class="py">{e(py)}</div></div>'
+                o.append(f'<div class="v">{word}<div>' + (f'<div class="d" lang="zh-CN">{e(df)}</div>' if df else "") + f'<div class="ko" lang="ko">{e(ko)}</div></div></div>')
+            o.append("</div>")
+        o.append(f'<div class="text"><h2>{next(n)}、课文</h2></div>')
+    else: o.append(f"<h2>{next(n)}、课文</h2>")
     for s in d["sections"]:
         head = f'<div class="keep"><h3>{e(s["title"])}</h3>'  # 소제목은 첫 대사와 붙여 둬요
         turns = []
@@ -47,7 +64,7 @@ def build(date, site):
         for sp, t, ls in turns:
             body = "".join(ruby(l["es"], l["py"]) or f'<span class="latin">{e(l["es"])}</span>' for l in ls)
             o.append(head + f'<div class="turn {sp}"><div class="who">{e(s["who"].get(sp, sp))}<small>{int(t // 60)}:{int(t % 60):02d}</small></div><div class="zh" lang="zh-CN">{body}</div></div>' + ("</div>" if head else "")); head = ""
-    o.append('<div class="talk"><h2>二、讨论问题</h2>')
+    o.append(f'<div class="talk"><h2>{next(n)}、讨论问题</h2>')
     for i, q in enumerate(d["discussion"]["topics"], 1):
         o.append(f'<div class="q"><div class="n">问题 {i}</div>{zh(q["zh"], q["py"])}<div class="hint">可以这样说：</div>'
                  + '<div class="hs">' + "".join(zh(h[0], h[1], "zh h") for h in q["hints"]) + '</div><div class="w"></div></div>')
